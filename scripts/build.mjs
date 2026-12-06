@@ -93,11 +93,24 @@ const wordmark = (await inlineSvg('wordmark.svg')).replace('<svg ', '<svg class=
 
 const stitch = '<svg class="stitch" aria-hidden="true"><rect width="100%" height="100%"/></svg>';
 const seam = '<svg class="seam" aria-hidden="true"><line x1="0" y1="1" x2="100%" y2="1"/></svg>';
-const blockPath = 'M0 0H100V100H0Z M11.17 11.17H88.83V88.83H11.17Z M0 0L100 100 M100 0L0 100 M50 11.17L88.83 50L50 88.83L11.17 50Z';
-const block = (id, cls = 'block') => `<svg class="${cls}" viewBox="-1 -1 102 102" aria-hidden="true">
-  <defs><mask id="${id}" maskUnits="userSpaceOnUse" x="-2" y="-2" width="104" height="104"><path class="block-draw" d="${blockPath}" pathLength="1"/></mask></defs>
-  <path class="block-line" d="${blockPath}" mask="url(#${id})"/>
+const heroLines = [
+  'M-60 610 C 220 500 430 700 720 590 S 1110 370 1500 470',
+  'M-60 668 C 230 560 450 756 744 646 S 1124 430 1500 528',
+  'M-60 726 C 240 620 470 812 768 702 S 1138 490 1500 586',
+  'M1500 96 C 1240 20 880 80 800 330 S 980 790 1290 760 S 1500 610 1530 570',
+  'M1500 176 C 1270 106 960 156 890 344 S 1030 704 1280 684 S 1480 566 1510 526',
+  'M60 96 C 210 60 330 138 480 102'
+];
+const threads = `<svg class="threads" viewBox="0 0 1440 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <defs><mask id="sew" maskUnits="userSpaceOnUse" x="-80" y="-40" width="1640" height="900">
+    ${heroLines.map((d, i) => `<path class="thread-draw" d="${d}" pathLength="1" style="animation-delay:${(0.6 + i * 1.1).toFixed(1)}s"/>`).join('\n    ')}
+  </mask></defs>
+  <g mask="url(#sew)">
+    ${heroLines.map((d) => `<path class="thread-line" d="${d}"/>`).join('\n    ')}
+  </g>
 </svg>`;
+const echoLines = ['M-6 58 C 22 28 52 73 106 33', 'M-6 70 C 25 40 55 85 106 45', 'M-6 82 C 28 52 58 97 106 57'];
+const echo = '<svg class="echo" viewBox="0 0 100 100" aria-hidden="true">' + echoLines.map((d) => `<path class="thread-line" d="${d}"/>`).join('') + '</svg>';
 
 const img = (q, n, sizes, { cls = '', eager = false, alt } = {}) =>
   `<img${cls ? ` class="${cls}"` : ''} src="${url(`/q/${q.slug}/${n}-720.webp`)}" srcset="${url(`/q/${q.slug}/${n}-720.webp`)} 720w, ${url(`/q/${q.slug}/${n}-1440.webp`)} 1440w" sizes="${sizes}" width="1440" height="1440" alt="${esc(alt ?? `${q.name} quilt`)}"${eager ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async">`;
@@ -188,13 +201,13 @@ const promise = `<section class="promise" aria-label="Good to know">
 const hero = available[0] || homes[0];
 const count = available.length;
 const homeBody = `<section class="hero">
+  ${threads}
   <div class="hero-copy">
     <h1>Milestones made memorable</h1>
     <p>${esc(config.strapline)}.</p>
     <a class="btn" href="${count ? '#quilts' : url('/found-homes/')}">${count ? 'See available quilts' : 'See found homes'}</a>
   </div>
   ${hero && hero.pics[0] ? `<a class="hero-piece" href="${quiltUrl(hero)}">
-    ${block('sew')}
     ${img(hero, hero.pics[0], '(min-width: 900px) 48vw, 90vw', { eager: true })}
     <span class="label">${esc(hero.name)}${hero.sold ? '' : `<b>${esc(hero.priceLabel)}</b>`}</span>
   </a>` : ''}
@@ -316,8 +329,8 @@ for (let i = 0; i < gap; i++) {
   const last = i === gap - 1;
   const keep = cells % 2 === 1 && last ? ' filler-keep' : '';
   tiles.push(last
-    ? `<a class="tile filler filler-next${keep}" href="${url('/')}#quilts">${block(`f${i}`, 'block block-still')}<span class="tile-name">${count ? 'The next one could be yours' : 'New quilts coming soon'}</span></a>`
-    : `<span class="tile filler${keep}">${block(`f${i}`, 'block block-still')}</span>`);
+    ? `<a class="tile filler filler-next${keep}" href="${url('/')}#quilts">${echo}<span class="tile-name">${count ? 'The next one could be yours' : 'New quilts coming soon'}</span></a>`
+    : `<span class="tile filler${keep}">${echo}</span>`);
 }
 
 await write('/found-homes/', layout({
@@ -342,7 +355,7 @@ await write('/about/', layout({
   route: '/about/',
   current: 'about',
   body: `<section class="split">
-  <div class="split-photo">${stitch}<img src="${url('/assets/img/jenny-and-dexter.webp')}" alt="Jenny on the sofa with Dexter the cat and a quilt" width="1400" height="1400" fetchpriority="high"></div>
+  <div class="split-photo"><img src="${url('/assets/img/jenny-and-dexter.webp')}" alt="Jenny on the sofa with Dexter the cat and a quilt" width="1400" height="1400" fetchpriority="high"></div>
   <div class="split-copy">
     <h1>Hi, I'm Jenny (and Dexter)</h1>
     <p>I grew up seeing the beautiful quilts my mum and her quilters group made, which inspired me to pursue my own quilting career.</p>
@@ -399,7 +412,7 @@ await write('/thanks/', layout({
   description: 'Your order is confirmed.',
   route: '/thanks/',
   body: `<section class="notice" data-thanks='${esc(JSON.stringify(Object.fromEntries(all.map((q) => [q.slug, q.name]))))}'>
-  ${block('thanks')}
+  ${echo}
   <h1>It's yours</h1>
   <p><span data-thanks-name>Your quilt</span> is officially one of a kind and on its way to a new home. A confirmation email is on its way too, and we'll send tracking as soon as it's posted.</p>
   <a class="btn btn-line" href="${url('/')}">Back to Quilted Icons</a>
@@ -411,7 +424,7 @@ await write('/404.html', layout({
   description: 'That page could not be found.',
   route: '/404.html',
   body: `<section class="notice">
-  ${block('lost', 'block block-still')}
+  ${echo}
   <h1>Dropped stitch</h1>
   <p>That page isn't here. The quilt may have found a home, or the link may be wrong.</p>
   <a class="btn btn-line" href="${url('/')}">See available quilts</a>
