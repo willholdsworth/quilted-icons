@@ -1,0 +1,18 @@
+name: Check live site
+on:
+  workflow_dispatch:
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          for name in quiltedicons.com www.quiltedicons.com; do echo "== DNS $name"; dig +short "$name" A; dig +short "$name" CNAME; done
+          for u in http://quiltedicons.com/ https://quiltedicons.com/ http://www.quiltedicons.com/ https://www.quiltedicons.com/; do echo "== $u"; curl -sS -m 20 -o /dev/null -w "%{http_code} -> %{redirect_url}\n" "$u" || true; done
+          echo "== page"
+          curl -sS -m 20 -L https://www.quiltedicons.com/ | grep -oE '(href|src)="[^"]*(style\.css|site\.js|01-720\.webp)[^"]*"' | sort -u | head -5 || true
+          echo "== assets"
+          curl -sS -m 20 -o /dev/null -w "%{http_code} %{content_type}\n" https://www.quiltedicons.com/assets/style.css || true
+          curl -sS -m 20 -o /dev/null -w "%{http_code} %{content_type}\n" https://www.quiltedicons.com/q/liberty-core/01-720.webp || true
+          echo "== certificate"
+          curl -sSv -m 20 -o /dev/null https://www.quiltedicons.com/ 2>&1 | grep -E "subject:|issuer:|expire|SSL certificate problem" || true
+          curl -sSv -m 20 -o /dev/null https://quiltedicons.com/ 2>&1 | grep -E "subject:|issuer:|SSL certificate problem|Could not" || true
