@@ -92,7 +92,6 @@ const mark = (await inlineSvg('mark.svg')).replace('<svg ', '<svg class="mark" a
 const wordmark = (await inlineSvg('wordmark.svg')).replace('<svg ', '<svg class="wordmark" role="img" aria-label="Quilted Icons" ');
 
 const stitch = '<svg class="stitch" aria-hidden="true"><rect width="100%" height="100%"/></svg>';
-const seam = '<svg class="seam" aria-hidden="true"><line x1="0" y1="1" x2="100%" y2="1"/></svg>';
 const heroLines = [
   'M-60 610 C 220 500 430 700 720 590 S 1110 370 1500 470',
   'M-60 668 C 230 560 450 756 744 646 S 1124 430 1500 528',
@@ -172,11 +171,8 @@ ${body}
 </main>
 <footer class="footer">
   <div class="footer-brand">${mark}${wordmark}</div>
-  <p class="footer-line">${esc(config.strapline)}</p>
   <nav class="footer-nav" aria-label="Footer">
-    <a href="${url('/about/')}">About</a>
     <a href="${url('/contact/')}#faq">Shipping and returns</a>
-    <a href="${url('/contact/')}">Contact</a>
     <a href="mailto:${esc(config.email)}">${esc(config.email)}</a>
   </nav>
   <p class="footer-small">&copy; ${new Date().getFullYear()} ${esc(config.name)}</p>
@@ -192,12 +188,6 @@ const write = async (route, html) => {
   await writeFile(file, html);
 };
 
-const promise = `<section class="promise" aria-label="Good to know">
-  <div><h3>Made once</h3><p>Every quilt is a one off and will never be replicated.</p></div>
-  <div><h3>Free UK delivery</h3><p>Sent the next working day by Royal Mail, with tracking.</p></div>
-  <div><h3>14 day returns</h3><p>Change your mind and we refund you in full.</p></div>
-</section>`;
-
 const hero = available[0] || homes[0];
 const count = available.length;
 const homeBody = `<section class="hero">
@@ -205,33 +195,17 @@ const homeBody = `<section class="hero">
   <div class="hero-copy">
     <h1>Milestones made memorable</h1>
     <p>${esc(config.strapline)}.</p>
-    <a class="btn" href="${count ? '#quilts' : url('/found-homes/')}">${count ? 'See available quilts' : 'See found homes'}</a>
   </div>
-  ${hero && hero.pics[0] ? `<a class="hero-piece" href="${quiltUrl(hero)}">
+  ${hero && hero.pics[0] ? `<a class="hero-piece" href="${quiltUrl(hero)}" aria-label="${esc(hero.name)}">
     ${img(hero, hero.pics[0], '(min-width: 900px) 48vw, 90vw', { eager: true })}
-    <span class="label">${esc(hero.name)}${hero.sold ? '' : `<b>${esc(hero.priceLabel)}</b>`}</span>
   </a>` : ''}
 </section>
 <section class="shelf" id="quilts">
-  <header class="shelf-head">
-    <h2>Available now</h2>
-    <p>${count ? `${count} ${count === 1 ? 'quilt' : 'quilts'} looking for a home` : 'Every quilt has found a home'}</p>
-  </header>
+  <h2>Available now</h2>
   ${count ? `<div class="cards${count === 1 ? ' cards-solo' : ''}">
 ${available.map(card).join('\n')}
-  </div>` : `<p class="empty">New quilts are listed as soon as they are finished. <a href="${url('/found-homes/')}">See the ones that have gone</a>.</p>`}
-</section>
-${homes.length ? `<section class="teaser">
-  <header class="shelf-head">
-    <h2>Found homes</h2>
-    <p>Made once, loved for good</p>
-  </header>
-  <div class="teaser-row">
-${homes.slice(0, 4).map((q) => `    <a class="teaser-item" href="${quiltUrl(q)}">${q.pics[0] ? img(q, q.pics[0], '(min-width: 900px) 22vw, 45vw') : ''}<span>${esc(q.name)}</span></a>`).join('\n')}
-  </div>
-  <a class="btn btn-line" href="${url('/found-homes/')}">See all ${homes.length} found homes</a>
-</section>` : ''}
-${promise}`;
+  </div>` : `<p class="empty">Every quilt has found a home. New ones are listed as soon as they are finished.</p>`}
+</section>`;
 
 await write('/', layout({
   title: `${config.name} | ${config.strapline}`,
@@ -244,14 +218,12 @@ await write('/', layout({
 }));
 
 for (const q of all) {
-  const others = available.filter((o) => o.slug !== q.slug).slice(0, 2);
   const enquire = `mailto:${config.email}?subject=${encodeURIComponent(q.name)}`;
   const action = q.sold
-    ? `<p class="piece-gone">This quilt has found a home${q.soldAt ? ` in ${monthYear(q.soldAt)}` : ''}.</p>
-      <a class="btn btn-line" href="${url('/')}#quilts">See available quilts</a>`
+    ? `<p class="piece-gone">Found a home${q.soldAt ? ` in ${monthYear(q.soldAt)}` : ''}</p>`
     : `<p class="piece-price">${esc(q.priceLabel)}</p>
       <a class="btn" href="${q.buyUrl ? esc(q.buyUrl) : enquire}">${q.buyUrl ? 'Buy this quilt' : 'Enquire to buy'}</a>
-      <p class="piece-note">Only one exists. Free UK delivery and 14 day returns.</p>`;
+      <p class="piece-note">Free UK delivery. 14 day returns.</p>`;
   const specs = [
     ['Size', q.size.label],
     ['Materials', q.materials],
@@ -268,13 +240,11 @@ ${q.pics.map((n, i) => `      <button type="button" class="thumb" data-n="${n}" 
     </div>` : ''}
   </div>
   <div class="piece-info">
-    <span class="label">${q.sold ? 'Found a home' : 'One of one'}</span>
     <h1>${esc(q.name)}</h1>
     <p class="piece-tag">${esc(q.tagline)}</p>
     <div class="piece-action">
       ${action}
     </div>
-    ${seam}
     <div class="piece-story">
 ${q.description.map((p) => `      <p>${esc(p)}</p>`).join('\n')}
     </div>
@@ -282,21 +252,7 @@ ${q.description.map((p) => `      <p>${esc(p)}</p>`).join('\n')}
 ${specs.map(([k, v]) => `      <div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('\n')}
     </dl>
   </div>
-</article>
-<section class="support">
-  <img src="${url('/assets/img/maker.webp')}" alt="A quilter hand stitching a patchwork quilt" width="1400" height="933" loading="lazy">
-  <div>
-    <h2>A thoughtful gift that supports the artist</h2>
-    <p>We source one off pieces from talented quilters around England and share the proceeds with each maker, so they can keep enjoying their craft.</p>
-    <a class="btn btn-line" href="${url('/about/')}">About us</a>
-  </div>
-</section>
-${others.length ? `<section class="shelf">
-  <header class="shelf-head"><h2>${q.sold ? 'Available now' : 'Also available'}</h2></header>
-  <div class="cards${others.length === 1 ? ' cards-solo' : ''}">
-${others.map(card).join('\n')}
-  </div>
-</section>` : ''}`;
+</article>`;
   await write(`/quilts/${q.slug}/`, layout({
     title: `${q.name} | ${config.name}`,
     description: q.tagline || q.description[0] || config.strapline,
@@ -307,31 +263,17 @@ ${others.map(card).join('\n')}
   }));
 }
 
-const tones = ['sand', 'paper', 'cream', 'taupe', 'paper', 'sand', 'cream', 'paper', 'taupe', 'sand'];
-const tile = (q, i, big, right) => {
-  const n = big ? q.pics[q.pics.length - 1] : q.pics[0];
-  return `<a class="tile tile-${tones[i % tones.length]}${big ? ' tile-big' : ''}${big && right ? ' tile-right' : ''}" href="${quiltUrl(q)}">
-    ${n ? img(q, n, big ? '(min-width: 900px) 50vw, 100vw' : '(min-width: 900px) 25vw, 50vw', { cls: big ? 'tile-swatch' : '' }) : ''}
-    <span class="tile-name">${esc(q.name)}</span>
-    <span class="label">Found a home${q.soldAt ? ` ${monthYear(q.soldAt)}` : ''}</span>
-  </a>`;
-};
-const tiles = [];
-let cells = 0;
-homes.forEach((q, i) => {
+const tones = ['cream', 'paper', 'sand', 'paper', 'cream', 'sand', 'paper', 'cream'];
+const tiles = homes.map((q, i) => {
   const group = Math.floor(i / 5);
   const big = i % 5 === 0 && homes.length - group * 5 >= 5;
-  tiles.push(tile(q, i, big, group % 2 === 1));
-  cells += big ? 4 : 1;
+  const n = big ? q.pics[q.pics.length - 1] : q.pics[0];
+  return `<a class="tile tile-${tones[i % tones.length]}${big ? ' tile-big' : ''}${big && group % 2 === 1 ? ' tile-right' : ''}" href="${quiltUrl(q)}">
+    <span class="tile-frame">${n ? img(q, n, big ? '(min-width: 900px) 50vw, 100vw' : '(min-width: 900px) 25vw, 50vw', { cls: big ? 'tile-swatch' : '' }) : ''}</span>
+    <span class="tile-name">${esc(q.name)}</span>${q.soldAt ? `
+    <span class="tile-date">${monthYear(q.soldAt)}</span>` : ''}
+  </a>`;
 });
-const gap = (4 - (cells % 4)) % 4;
-for (let i = 0; i < gap; i++) {
-  const last = i === gap - 1;
-  const keep = cells % 2 === 1 && last ? ' filler-keep' : '';
-  tiles.push(last
-    ? `<a class="tile filler filler-next${keep}" href="${url('/')}#quilts">${echo}<span class="tile-name">${count ? 'The next one could be yours' : 'New quilts coming soon'}</span></a>`
-    : `<span class="tile filler${keep}">${echo}</span>`);
-}
 
 await write('/found-homes/', layout({
   title: `Found homes | ${config.name}`,
@@ -341,12 +283,11 @@ await write('/found-homes/', layout({
   current: 'homes',
   body: `<section class="page-head">
   <h1>Found homes</h1>
-  <p>Each quilt is made once and never repeated. These ones are already loved.</p>
+  <p>Each quilt is made once and never repeated.</p>
 </section>
 ${homes.length ? `<div class="board">
   ${tiles.join('\n  ')}
-</div>` : `<p class="empty">Nothing here yet. <a href="${url('/')}#quilts">See what is available</a>.</p>`}
-${promise}`
+</div>` : `<p class="empty">Nothing here yet.</p>`}`
 }));
 
 await write('/about/', layout({
@@ -360,7 +301,6 @@ await write('/about/', layout({
     <h1>Hi, I'm Jenny (and Dexter)</h1>
     <p>I grew up seeing the beautiful quilts my mum and her quilters group made, which inspired me to pursue my own quilting career.</p>
     <p>Here you'll find my own creations, as well as hand crafted quilts from local quilters. No two are identical, which makes them a perfect heirloom to mark a milestone like a new baby, a pet, or moving into a new home.</p>
-    <a class="btn" href="${url('/')}#quilts">See available quilts</a>
   </div>
 </section>
 <section class="split split-flip split-taupe">
@@ -370,8 +310,7 @@ await write('/about/', layout({
     <p>Many talented quilters love the process of crafting beautiful pieces, but once a quilt is finished they have no means of setting up an online store to sell it.</p>
     <p>Quilted Icons gives those artists a platform to share their bespoke pieces with you, and shares the proceeds with each maker.</p>
   </div>
-</section>
-${promise}`
+</section>`
 }));
 
 const faqs = [
@@ -390,7 +329,7 @@ await write('/contact/', layout({
   current: 'contact',
   body: `<section class="page-head">
   <h1>Get in touch</h1>
-  <p>A question about your order, or want to know more about a quilt? We're here to help.</p>
+  <p>A question about an order or a quilt? We're here to help.</p>
 </section>
 <section class="contact">
   <form class="form" data-mail="${esc(config.email)}">
@@ -398,7 +337,7 @@ await write('/contact/', layout({
     <label>Order number <span>(if you have one)</span><input name="order"></label>
     <label>Message<textarea name="message" rows="6" required></textarea></label>
     <button class="btn" type="submit">Write email</button>
-    <p class="form-note">Opens your email app with the message ready to send, or write to <a href="mailto:${esc(config.email)}">${esc(config.email)}</a>.</p>
+    <p class="form-note"><a href="mailto:${esc(config.email)}">${esc(config.email)}</a></p>
   </form>
   <div class="faq" id="faq">
     <h2>FAQ(uilt)s</h2>
@@ -414,8 +353,8 @@ await write('/thanks/', layout({
   body: `<section class="notice" data-thanks='${esc(JSON.stringify(Object.fromEntries(all.map((q) => [q.slug, q.name]))))}'>
   ${echo}
   <h1>It's yours</h1>
-  <p><span data-thanks-name>Your quilt</span> is officially one of a kind and on its way to a new home. A confirmation email is on its way too, and we'll send tracking as soon as it's posted.</p>
-  <a class="btn btn-line" href="${url('/')}">Back to Quilted Icons</a>
+  <p><span data-thanks-name>Your quilt</span> has found its home. We'll email tracking as soon as it's posted.</p>
+  <a class="link" href="${url('/')}">Back to Quilted Icons</a>
 </section>`
 }));
 
@@ -426,8 +365,8 @@ await write('/404.html', layout({
   body: `<section class="notice">
   ${echo}
   <h1>Dropped stitch</h1>
-  <p>That page isn't here. The quilt may have found a home, or the link may be wrong.</p>
-  <a class="btn btn-line" href="${url('/')}">See available quilts</a>
+  <p>That page isn't here.</p>
+  <a class="link" href="${url('/')}">See available quilts</a>
 </section>`
 }));
 
