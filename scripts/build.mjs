@@ -367,11 +367,18 @@ ${faqs.map(([q, a]) => `    <details><summary>${esc(q)}</summary><p>${esc(a)}</p
   </div>
 </section>
 <section class="shipping" id="shipping">
-  <img src="${url('/assets/img/box.webp')}" alt="A quilt packed in a Quilted Icons box with a care card on top" width="331" height="400" loading="lazy">
-  <div>
+  <div class="shipping-box">
+    ${block('sew-box', 3)}
+    <img src="${url('/assets/img/box.webp')}" alt="A quilt packed in a Quilted Icons box with a care card on top" width="331" height="400" loading="lazy">
+  </div>
+  <div class="shipping-copy">
     <h2>Shipping and returns</h2>
-    <p>UK mainland delivery is free. Your quilt is boxed with a care card and sent the next working day by Royal Mail, with tracking emailed as it leaves.</p>
-    <p>Changed your mind? Return it within 14 days for a full refund.</p>
+    <dl class="specs">
+      <div><dt>Delivery</dt><dd>Free to the UK mainland</dd></div>
+      <div><dt>Dispatch</dt><dd>Next working day by Royal Mail, with tracking emailed as it leaves</dd></div>
+      <div><dt>Packaging</dt><dd>Boxed with a care card</dd></div>
+      <div><dt>Returns</dt><dd>Within 14 days for a full refund</dd></div>
+    </dl>
   </div>
 </section>`
 }));
