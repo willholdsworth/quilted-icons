@@ -368,6 +368,31 @@ p {
   animation: march 4s linear infinite;
 }
 
+.hero-lines .block-draw {
+  animation: sew-loop 18s cubic-bezier(0.45, 0, 0.35, 1) 0.3s infinite;
+}
+
+@keyframes sew-loop {
+  0% {
+    stroke-dashoffset: 1;
+  }
+
+  48%,
+  62% {
+    stroke-dashoffset: 0;
+  }
+
+  100% {
+    stroke-dashoffset: -1;
+  }
+}
+
+.home .brand,
+.home .menu-toggle {
+  background: var(--cream);
+  box-shadow: 0 0 0 10px var(--cream);
+}
+
 @keyframes march {
   to {
     stroke-dashoffset: -40;
@@ -1373,8 +1398,13 @@ p {
     stroke-dashoffset: 0;
   }
 
-  .hero-lines .block-line {
+  .hero-lines .block-line,
+  .hero-lines .block-draw {
     animation: none;
+  }
+
+  .hero-lines .block-draw {
+    stroke-dashoffset: 0;
   }
 
   .tile-frame img,
