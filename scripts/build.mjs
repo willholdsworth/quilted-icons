@@ -208,7 +208,8 @@ const mixTile = (q, i) => `<a class="tile" data-status="${q.sold ? 'sold' : 'sal
 const hero = available[0] || homes[0];
 const count = available.length;
 const pieces = banner.filter((slide) => slide.quilt && slide.quilt.pics[0]);
-const homeBody = `<section class="hero"${banner.length > 1 ? ' data-banner' : ''}>
+const homeBody = `<div class="hero-lines">${block('sew-hero', 1)}</div>
+<section class="hero"${banner.length > 1 ? ' data-banner' : ''}>
   <div class="hero-text">
     <h1>Milestones<br>made memorable</h1>
     <p>${esc(config.strapline).replace('quilts ', 'quilts <br>')}.</p>
@@ -218,7 +219,6 @@ ${banner.map((slide, i) => `    <div class="banner-slide${i === 0 ? ' is-on' : '
     ${banner.length > 1 ? `<div class="banner-dots">${banner.map((slide, i) => `<button type="button" aria-label="Show photo ${i + 1}" aria-pressed="${i === 0}"></button>`).join('')}</div>` : ''}
   </div>
   ${pieces.length ? `<div class="hero-piece">
-    ${block('sew-hero', 1)}
 ${banner.map((slide, i) => (slide.quilt && slide.quilt.pics[0] ? `    <a class="banner-piece${i === 0 ? ' is-on' : ''}" href="${quiltUrl(slide.quilt)}" aria-label="${esc(slide.quilt.name)}">${img(slide.quilt, slide.quilt.pics[0], '(min-width: 900px) 27vw, 70vw', { eager: i === 0, alt: '' })}</a>` : '    <span class="banner-piece"></span>')).join('\n')}
   </div>` : ''}
 </section>
@@ -373,12 +373,8 @@ ${faqs.map(([q, a]) => `    <details><summary>${esc(q)}</summary><p>${esc(a)}</p
   </div>
   <div class="shipping-copy">
     <h2>Shipping and returns</h2>
-    <dl class="specs">
-      <div><dt>Delivery</dt><dd>Free to the UK mainland</dd></div>
-      <div><dt>Dispatch</dt><dd>Next working day by Royal Mail, with tracking emailed as it leaves</dd></div>
-      <div><dt>Packaging</dt><dd>Boxed with a care card</dd></div>
-      <div><dt>Returns</dt><dd>Within 14 days for a full refund</dd></div>
-    </dl>
+    <p>UK mainland delivery is free. Your quilt is boxed with a care card and sent the next working day by Royal Mail, with tracking emailed as it leaves.</p>
+    <p>Changed your mind? Return it within 14 days for a full refund.</p>
   </div>
 </section>`
 }));

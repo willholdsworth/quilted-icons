@@ -328,7 +328,7 @@ p {
   display: grid;
   grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr);
   grid-template-rows: minmax(0, 1fr) auto auto minmax(0, 1fr);
-  min-height: clamp(440px, min(52vw, 84vh), 800px);
+  min-height: var(--hero-h);
   overflow: hidden;
 }
 
@@ -342,13 +342,29 @@ p {
   margin: 16px 0 clamp(4px, 1vw, 16px) calc(clamp(28px, 4vw, 64px) - var(--piece) * 0.07);
 }
 
-.hero-piece .block {
-  inset: calc(var(--piece) * -0.3) auto auto calc(-59vw - clamp(28px, 4vw, 64px) + var(--piece) * 0.07);
-  width: 100vw;
-  height: 100vw;
+.home {
+  --head-h: 80px;
+  --hero-h: clamp(440px, min(52vw, 84vh), 800px);
 }
 
-.hero .block-line {
+.hero-lines {
+  position: absolute;
+  z-index: 0;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: calc(var(--head-h) + var(--hero-h));
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.hero-lines .block {
+  inset: 0 0 auto auto;
+  width: max(100vw, 100vh);
+  height: max(100vw, 100vh);
+}
+
+.hero-lines .block-line {
   animation: march 4s linear infinite;
 }
 
@@ -1093,8 +1109,11 @@ p {
   font-size: clamp(1.35rem, 2.8vw, 2.3rem);
 }
 
-.shipping .specs {
-  margin-top: clamp(18px, 2.4vw, 30px);
+.shipping p {
+  max-width: 46ch;
+  margin-top: clamp(16px, 2vw, 24px);
+  font-size: 1.1rem;
+  font-weight: 300;
 }
 
 .notice {
@@ -1237,12 +1256,16 @@ p {
   .hero {
     --piece: min(70vw, 37vh);
     --piece: min(70vw, 37svh);
-    --lift: calc(var(--piece) * -0.07);
     display: flex;
     flex-direction: column;
     height: calc(100vh - 80px);
     height: calc(100svh - 80px);
     min-height: 520px;
+  }
+
+  .hero-lines {
+    height: max(100vh, 600px);
+    height: max(100svh, 600px);
   }
 
   .hero-text {
@@ -1267,13 +1290,6 @@ p {
     flex: none;
     align-self: center;
     margin: calc(var(--piece) * -0.07) 0 calc(var(--piece) * -0.42);
-  }
-
-  .hero-piece .block {
-    inset: calc(var(--lift) * -1) auto auto calc(50% - 50vw);
-    width: 100vw;
-    height: 100vw;
-    clip-path: inset(-60% calc(100% - var(--piece) * 0.58 - var(--lift)) -60% -60%);
   }
 
   .banner-piece img {
@@ -1309,6 +1325,11 @@ p {
     min-height: 180px;
   }
 
+  .hero-lines {
+    height: max(100vh, 240px);
+    height: max(100svh, 240px);
+  }
+
   .banner {
     grid-row: 1;
   }
@@ -1335,10 +1356,6 @@ p {
     margin: 0 clamp(8px, 2vw, 28px) 0 0;
   }
 
-  .hero-piece .block {
-    inset: calc(var(--piece) * -0.3) auto auto calc(-100vw + var(--piece) + clamp(8px, 2vw, 28px));
-  }
-
   .banner-piece img {
     filter: drop-shadow(0 12px 14px rgba(28, 28, 39, 0.22));
   }
@@ -1356,7 +1373,7 @@ p {
     stroke-dashoffset: 0;
   }
 
-  .hero .block-line {
+  .hero-lines .block-line {
     animation: none;
   }
 
