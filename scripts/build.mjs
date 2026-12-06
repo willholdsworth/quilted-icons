@@ -10,6 +10,7 @@ const state = await loadState();
 const siteUrl = (process.env.SITE_URL || config.url).trim().replace(/\/+$/, '');
 const base = new URL(siteUrl).pathname.replace(/\/+$/, '');
 const CREAM = '#efe9e1';
+const LINEN = '#f7f3ed';
 
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const url = (p) => `${base}${p}`;
@@ -139,7 +140,7 @@ const layout = ({ title, description, route, image, body, current = '', cls = ''
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${full(route)}">
 ${image ? `<meta property="og:image" content="${full(image)}">\n<meta name="twitter:card" content="summary_large_image">` : ''}
-<meta name="theme-color" content="${CREAM}">
+<meta name="theme-color" content="${LINEN}">
 <link rel="icon" href="${url('/assets/img/favicon.svg')}" type="image/svg+xml">
 <link rel="preload" href="${url('/assets/fonts/bodoni-moda.woff2')}" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="${url('/assets/fonts/jost.woff2')}" as="font" type="font/woff2" crossorigin>
@@ -190,12 +191,12 @@ const homeBody = `<section class="hero">
   <div class="hero-copy">
     <h1>Milestones made memorable</h1>
     <p>${esc(config.strapline)}.</p>
-    <a class="btn btn-light" href="${count ? '#quilts' : url('/found-homes/')}">${count ? 'See available quilts' : 'See found homes'}</a>
+    <a class="btn" href="${count ? '#quilts' : url('/found-homes/')}">${count ? 'See available quilts' : 'See found homes'}</a>
   </div>
   ${hero && hero.pics[0] ? `<a class="hero-piece" href="${quiltUrl(hero)}">
     ${block('sew')}
     ${img(hero, hero.pics[0], '(min-width: 900px) 48vw, 90vw', { eager: true })}
-    <span class="label label-light">${esc(hero.name)}${hero.sold ? '' : `<b>${esc(hero.priceLabel)}</b>`}</span>
+    <span class="label">${esc(hero.name)}${hero.sold ? '' : `<b>${esc(hero.priceLabel)}</b>`}</span>
   </a>` : ''}
 </section>
 <section class="shelf" id="quilts">
@@ -293,7 +294,7 @@ ${others.map(card).join('\n')}
   }));
 }
 
-const tones = ['ink', 'taupe', 'linen', 'olive', 'linen', 'taupe', 'ink', 'linen', 'olive', 'taupe'];
+const tones = ['sand', 'paper', 'cream', 'taupe', 'paper', 'sand', 'cream', 'paper', 'taupe', 'sand'];
 const tile = (q, i, big, right) => {
   const n = big ? q.pics[q.pics.length - 1] : q.pics[0];
   return `<a class="tile tile-${tones[i % tones.length]}${big ? ' tile-big' : ''}${big && right ? ' tile-right' : ''}" href="${quiltUrl(q)}">
