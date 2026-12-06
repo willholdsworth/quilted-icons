@@ -110,6 +110,9 @@ const wordmark = (await inlineSvg('wordmark.svg')).replace('<svg ', '<svg class=
 
 const cornerPath = 'M0 60V0H60 M11.17 60V11.17H60 M0 0L60 60 M60 21.17L50 11.17L11.17 50L21.17 60';
 const block = (id, turn = 0) => `<svg class="block block-${turn % 4}" viewBox="-2 -2 58 58" aria-hidden="true"><defs><mask id="${id}" maskUnits="userSpaceOnUse" x="-4" y="-4" width="68" height="68"><path class="block-draw" d="${cornerPath}" pathLength="1"/></mask></defs><path class="block-line" d="${cornerPath}" mask="url(#${id})"/></svg>`;
+const trailPaths = ['M0 60V0H60', 'M11.17 60V11.17H60', 'M0 0L60 60', 'M60 21.17L50 11.17L11.17 50L21.17 60'];
+const trailLengths = [0.04, 0.09, 0.15, 0.22, 0.3, 0.39, 0.49, 0.6];
+const trails = `<svg class="block block-1" viewBox="-2 -2 58 58" aria-hidden="true"><defs>${trailPaths.map((d, k) => `<mask id="trail-${k}" maskUnits="userSpaceOnUse" x="-4" y="-4" width="68" height="68">${trailLengths.map((l) => `<path class="trail" d="${d}" pathLength="1" style="stroke-dasharray:0 ${(0.6 - l).toFixed(2)} ${l} 3;animation-delay:${(k * 4.5).toFixed(1)}s"/>`).join('')}</mask>`).join('')}</defs>${trailPaths.map((d, k) => `<path class="block-line" d="${d}" mask="url(#trail-${k})"/>`).join('')}</svg>`;
 const echoLines = ['M-6 58 C 22 28 52 73 106 33', 'M-6 70 C 25 40 55 85 106 45', 'M-6 82 C 28 52 58 97 106 57'];
 const echo = '<svg class="echo" viewBox="0 0 100 100" aria-hidden="true">' + echoLines.map((d) => `<path class="thread-line" d="${d}"/>`).join('') + '</svg>';
 
@@ -208,7 +211,7 @@ const mixTile = (q, i) => `<a class="tile" data-status="${q.sold ? 'sold' : 'sal
 const hero = available[0] || homes[0];
 const count = available.length;
 const pieces = banner.filter((slide) => slide.quilt && slide.quilt.pics[0]);
-const homeBody = `<div class="hero-lines">${block('sew-hero', 1)}</div>
+const homeBody = `<div class="hero-lines">${trails}</div>
 <section class="hero"${banner.length > 1 ? ' data-banner' : ''}>
   <div class="hero-text">
     <h1>Milestones<br>made memorable</h1>

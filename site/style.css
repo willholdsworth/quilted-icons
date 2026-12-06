@@ -364,26 +364,23 @@ p {
   height: max(100vw, 100vh);
 }
 
-.hero-lines .block-line {
-  animation: march 4s linear infinite;
+.trail {
+  fill: none;
+  stroke: #fff;
+  stroke-opacity: 0.22;
+  stroke-width: 3;
+  stroke-dashoffset: 0.6;
+  animation: trail 18s linear infinite;
 }
 
-.hero-lines .block-draw {
-  animation: sew-loop 18s cubic-bezier(0.45, 0, 0.35, 1) 0.3s infinite;
-}
-
-@keyframes sew-loop {
+@keyframes trail {
   0% {
-    stroke-dashoffset: 1;
+    stroke-dashoffset: 0.6;
   }
 
-  48%,
-  62% {
-    stroke-dashoffset: 0;
-  }
-
+  80%,
   100% {
-    stroke-dashoffset: -1;
+    stroke-dashoffset: -1.1;
   }
 }
 
@@ -391,12 +388,6 @@ p {
 .home .menu-toggle {
   background: var(--cream);
   box-shadow: 0 0 0 10px var(--cream);
-}
-
-@keyframes march {
-  to {
-    stroke-dashoffset: -40;
-  }
 }
 
 .hero-text {
@@ -1277,6 +1268,13 @@ p {
   }
 }
 
+@media (min-resolution: 1.5dppx) {
+  .block-line,
+  .thread-line {
+    opacity: 0.45;
+  }
+}
+
 @media (max-width: 899px) and (orientation: portrait) {
   .hero {
     --piece: min(70vw, 37vh);
@@ -1398,13 +1396,10 @@ p {
     stroke-dashoffset: 0;
   }
 
-  .hero-lines .block-line,
-  .hero-lines .block-draw {
+  .trail {
     animation: none;
-  }
-
-  .hero-lines .block-draw {
-    stroke-dashoffset: 0;
+    stroke-dasharray: none !important;
+    stroke-opacity: 1;
   }
 
   .tile-frame img,
