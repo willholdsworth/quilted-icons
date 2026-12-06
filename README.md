@@ -13,7 +13,7 @@ Photos with a transparent background look best. Any size works.
 
 ## WHEN A QUILT SELLS
 
-Nothing to do. Stripe closes the checkout the moment it is paid, so nobody else can buy it. Within about 15 minutes the site moves the quilt to Found Homes with the month it sold.
+Nothing to do. Stripe closes the checkout the moment it is paid, so nobody else can buy it. Within about 15 minutes the site moves the quilt to the archive with the month it sold.
 
 Sold it some other way? Put `Status: Sold` in its `quilt.txt`.
 

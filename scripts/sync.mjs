@@ -119,7 +119,7 @@ export async function sync({ config, quilts, state, key, siteUrl, fetchImpl = fe
       if (paid >= 1) {
         entry.soldAt = now;
         entry.stripe.active = false;
-        log.push(`${quilt.slug}: SOLD, moved to Found Homes`);
+        log.push(`${quilt.slug}: SOLD, moved to the archive`);
         continue;
       }
 

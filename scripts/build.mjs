@@ -120,7 +120,7 @@ const quiltUrl = (q) => url(`/quilts/${q.slug}/`);
 
 const nav = [
   ['/', 'Quilts', 'quilts'],
-  ['/found-homes/', 'Found homes', 'homes'],
+  ['/archive/', 'The archive', 'homes'],
   ['/about/', 'About', 'about'],
   ['/contact/', 'Contact', 'contact']
 ];
@@ -297,14 +297,14 @@ ${specs.map(([k, v]) => `      <div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join
   }));
 }
 
-await write('/found-homes/', layout({
-  title: `Found homes | ${config.name}`,
+await write('/archive/', layout({
+  title: `The archive | ${config.name}`,
   description: 'An inspiration board of one of a kind quilts that have already found a home.',
-  route: '/found-homes/',
+  route: '/archive/',
   image: homes[0] ? `/q/${homes[0].slug}/og.jpg` : '',
   current: 'homes',
   body: `<section class="page-head">
-  <h1>Found homes</h1>
+  <h1>The archive</h1>
   <p>Each quilt is made once and never repeated.</p>
 </section>
 ${homes.length ? `<div class="board">
@@ -326,7 +326,7 @@ await write('/about/', layout({
   </div>
 </section>
 <section class="split split-flip split-taupe">
-  <div class="split-photo"><img src="${url('/assets/img/maker.webp')}" alt="A quilter hand stitching a patchwork quilt" width="1400" height="933" loading="lazy"></div>
+  <div class="split-photo"><img src="${url('/assets/img/maker.webp')}" alt="A quilter at a sewing machine piecing a patchwork quilt" width="1200" height="896" loading="lazy"></div>
   <div class="split-copy">
     <h2>Giving talented quilters a platform to share their creations</h2>
     <p>Many talented quilters love the process of crafting beautiful pieces, but once a quilt is finished they have no means of setting up an online store to sell it.</p>
@@ -336,7 +336,7 @@ await write('/about/', layout({
 }));
 
 const faqs = [
-  ['Why can each quilt only be bought once?', 'Each quilt is a one off piece, so it can only ever be sold once. Purchases are first come, first served, and a quilt moves to Found Homes as soon as it sells.'],
+  ['Why can each quilt only be bought once?', 'Each quilt is a one off piece, so it can only ever be sold once. Purchases are first come, first served, and a quilt moves to the archive as soon as it sells.'],
   ['How much is shipping?', "UK mainland shipping is free for all orders. We dispatch the next working day via Royal Mail, and you'll receive an email with tracking information once your order is on its way."],
   ['Can you ship internationally?', 'Not at the moment. Until we find a reliable international shipping firm we would rather not risk a bespoke quilt being lost in transit on its way to you.'],
   ['Do you do commissions?', "We've made the choice not to offer commissions at this time. Many of our artists produce their best work when they're free to explore and experiment, so we release quilts as and when they're ready and the artist is proud of them."],
@@ -409,7 +409,7 @@ await writeFile(path.join(DIST, 'quilts.json'), JSON.stringify(all.map((q) => ({
   soldAt: q.soldAt || null,
   url: full(`/quilts/${q.slug}/`)
 })), null, 2));
-const routes = ['/', '/found-homes/', '/about/', '/contact/', ...all.map((q) => `/quilts/${q.slug}/`)];
+const routes = ['/', '/archive/', '/about/', '/contact/', ...all.map((q) => `/quilts/${q.slug}/`)];
 await writeFile(path.join(DIST, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${routes.map((r) => `  <url><loc>${full(r)}</loc></url>`).join('\n')}
@@ -419,4 +419,4 @@ await writeFile(path.join(DIST, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap
 await writeFile(path.join(DIST, '.nojekyll'), '');
 
 const files = await readdir(DIST, { recursive: true });
-console.log(`Built ${routes.length + 2} pages, ${available.length} available, ${homes.length} found homes, ${files.length} files, for ${siteUrl}`);
+console.log(`Built ${routes.length + 2} pages, ${available.length} available, ${homes.length} in the archive, ${files.length} files, for ${siteUrl}`);
