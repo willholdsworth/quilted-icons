@@ -88,3 +88,10 @@ jobs:
           path: dist
       - id: deployment
         uses: actions/deploy-pages@v4
+      - name: Explain a failed deploy
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/${{ github.repository }}/pages" --jq '{status, build_type, cname, html_url, https_enforced, source}' || true
+          gh api "repos/${{ github.repository }}/pages/deployments/$(git rev-parse HEAD)" || true
