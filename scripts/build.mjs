@@ -48,6 +48,10 @@ for (const q of all) {
         .webp({ quality: 80, alphaQuality: 90, effort: 4 })
         .toFile(path.join(out, `${n}-${w}.webp`));
     }
+    await sharp(src)
+      .resize(2400, 2400, { fit: 'inside', withoutEnlargement: true })
+      .webp({ quality: 90, alphaQuality: 95, effort: 4 })
+      .toFile(path.join(out, `${n}-full.webp`));
     q.pics.push(n);
   }
   if (q.images.length) {
@@ -99,21 +103,6 @@ const img = (q, n, sizes, { cls = '', eager = false, alt } = {}) =>
   `<img${cls ? ` class="${cls}"` : ''} src="${url(`/q/${q.slug}/${n}-720.webp`)}" srcset="${url(`/q/${q.slug}/${n}-720.webp`)} 720w, ${url(`/q/${q.slug}/${n}-1440.webp`)} 1440w" sizes="${sizes}" width="1440" height="1440" alt="${esc(alt ?? `${q.name} quilt`)}"${eager ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async">`;
 
 const quiltUrl = (q) => url(`/quilts/${q.slug}/`);
-
-const card = (q, i = 0) => {
-  const last = q.pics[q.pics.length - 1];
-  return `<a class="card" href="${quiltUrl(q)}">
-  <div class="card-frame">${block(`sew-card-${q.slug}`, i + 1)}
-    ${q.pics[0] ? img(q, q.pics[0], '(min-width: 900px) 45vw, 92vw', { cls: 'card-main' }) : ''}
-    ${q.pics.length > 1 ? img(q, last, '(min-width: 900px) 45vw, 92vw', { cls: 'card-alt', alt: '' }) : ''}
-  </div>
-  <div class="card-info">
-    <h3>${esc(q.name)}</h3>
-    <p class="card-tag">${esc(q.tagline)}</p>
-    <p class="card-meta"><span class="card-price">${q.sold ? 'Found a home' : esc(q.priceLabel)}</span><span>${esc(q.size.short)}</span></p>
-  </div>
-</a>`;
-};
 
 const nav = [
   ['/', 'Quilts', 'quilts'],
@@ -185,6 +174,23 @@ const tiles = homes.map((q, i) => {
   </a>`;
 });
 
+const mixed = [];
+{
+  const sale = [...available];
+  const sold = [...homes];
+  const total = sale.length + sold.length;
+  const every = sale.length ? total / sale.length : 0;
+  for (let i = 0; i < total; i++) {
+    const due = sale.length && (!sold.length || i >= Math.floor((available.length - sale.length) * every));
+    mixed.push(due ? sale.shift() : sold.shift());
+  }
+}
+const mixTile = (q, i) => `<a class="tile" data-status="${q.sold ? 'sold' : 'sale'}" href="${quiltUrl(q)}">
+    <span class="tile-frame">${q.sold ? '' : block(`sew-mix-${q.slug}`, i)}${q.pics[0] ? img(q, q.pics[0], '(min-width: 900px) 30vw, 50vw') : ''}${q.sold ? '<span class="sold">Sold</span>' : ''}</span>
+    <span class="tile-name">${esc(q.name)}</span>${q.sold ? '' : `
+    <span class="tile-price">${esc(q.priceLabel)}</span>`}
+  </a>`;
+
 const hero = available[0] || homes[0];
 const count = available.length;
 const homeBody = `<section class="hero">
@@ -198,21 +204,22 @@ const homeBody = `<section class="hero">
   </a>` : ''}
 </section>
 <section class="shelf" id="quilts">
-  <h2>Available now</h2>
-  ${count ? `<div class="cards${count === 1 ? ' cards-solo' : ''}">
-${available.map(card).join('\n')}
-  </div>` : `<p class="empty">Every quilt has found a home. New ones are listed as soon as they are finished.</p>`}
+  <div class="shelf-head">
+    <h2>Quilts</h2>
+    ${count && homes.length ? `<div class="filter" role="group" aria-label="Show">
+      <button type="button" data-show="all" aria-pressed="true">All</button>
+      <button type="button" data-show="sale" aria-pressed="false">For sale</button>
+      <button type="button" data-show="sold" aria-pressed="false">Sold</button>
+    </div>` : ''}
+  </div>
+  <div class="mix">
+  ${mixed.map(mixTile).join('\n  ')}
+  </div>
 </section>
 <section class="blurb">
   <p>Quilted Icons is run by Jenny, with quilts of her own and from local quilters. Each one is made once, by hand, and never repeated.</p>
   <a class="link" href="${url('/about/')}">About us</a>
-</section>
-${homes.length ? `<section class="shelf">
-  <h2>Found homes</h2>
-  <div class="board">
-  ${tiles.join('\n  ')}
-  </div>
-</section>` : ''}`;
+</section>`;
 
 await write('/', layout({
   title: `${config.name} | ${config.strapline}`,
@@ -227,7 +234,7 @@ await write('/', layout({
 for (const q of all) {
   const enquire = `mailto:${config.email}?subject=${encodeURIComponent(q.name)}`;
   const action = q.sold
-    ? `<p class="piece-gone">Found a home${q.soldAt ? ` in ${monthYear(q.soldAt)}` : ''}</p>`
+    ? `<p class="piece-gone">Sold${q.soldAt ? ` in ${monthYear(q.soldAt)}` : ''}</p>`
     : `<p class="piece-price">${esc(q.priceLabel)}</p>
       <a class="btn" href="${q.buyUrl ? esc(q.buyUrl) : enquire}">${q.buyUrl ? 'Buy this quilt' : 'Enquire to buy'}</a>
       <p class="piece-note">Free UK delivery. 14 day returns.</p>`;
@@ -241,6 +248,7 @@ for (const q of all) {
   <div class="gallery">
     <div class="gallery-stage">${block('sew-stage', all.indexOf(q))}
       ${q.pics[0] ? img(q, q.pics[0], '(min-width: 900px) 52vw, 94vw', { eager: true, cls: 'gallery-main' }) : ''}
+      <button class="zoom-open" type="button" aria-label="View larger"><span></span><span></span></button>
     </div>
     ${q.pics.length > 1 ? `<div class="gallery-thumbs">
 ${q.pics.map((n, i) => `      <button type="button" class="thumb" data-n="${n}" aria-label="Photo ${i + 1} of ${q.pics.length}"${i === 0 ? ' aria-current="true"' : ''}><img src="${url(`/q/${q.slug}/${n}-720.webp`)}" alt="" width="720" height="720" loading="lazy"></button>`).join('\n')}

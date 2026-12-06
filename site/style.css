@@ -317,7 +317,8 @@ p {
   opacity: 1;
 }
 
-.menu-open {
+.menu-open,
+.zoom-lock {
   overflow: hidden;
 }
 
@@ -382,104 +383,89 @@ p {
   font-size: clamp(1.6rem, 3.2vw, 2.7rem);
 }
 
-.cards {
+.shelf-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px 32px;
+  margin-bottom: clamp(28px, 4vw, 52px);
+}
+
+.shelf-head h2 {
+  margin-bottom: 0;
+}
+
+.filter {
+  display: flex;
+  gap: clamp(18px, 2.4vw, 34px);
+}
+
+.filter button {
+  padding: 6px 0;
+  border: 0;
+  border-bottom: 1px solid transparent;
+  background: none;
+  color: var(--soft);
+  font-family: var(--sans);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: color 0.3s;
+}
+
+.filter button:hover {
+  color: var(--ink);
+}
+
+.filter button[aria-pressed="true"] {
+  border-bottom-color: var(--ink);
+  color: var(--ink);
+}
+
+.mix {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr));
-  gap: clamp(40px, 4vw, 60px) clamp(24px, 4vw, 60px);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(32px, 4vw, 60px) clamp(14px, 3vw, 44px);
 }
 
-.card {
-  display: block;
-  text-decoration: none;
-}
-
-.card-frame {
-  position: relative;
-  aspect-ratio: 1;
-  overflow: hidden;
-}
-
-.card-frame .block {
+.mix .tile-frame .block {
   inset: 2%;
   width: 96%;
   height: 96%;
 }
 
-.card-frame img {
+.mix .tile-frame img {
+  inset: 8%;
+  width: 84%;
+  height: 84%;
+}
+
+.tile[hidden] {
+  display: none;
+}
+
+.sold {
   position: absolute;
-  z-index: 1;
-  transition: opacity 0.9s;
-}
-
-.card-main {
-  inset: 10%;
-  width: 80%;
-  height: 80%;
-  object-fit: contain;
-  filter: drop-shadow(0 18px 20px rgba(28, 28, 39, 0.18));
-}
-
-.card-alt {
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: top left;
-  opacity: 0;
-}
-
-@media (hover: hover) {
-  .card:hover .card-alt {
-    opacity: 1;
-  }
-
-  .card:hover .card-main:not(:last-of-type) {
-    opacity: 0;
-  }
-}
-
-.card-info {
-  padding-top: 20px;
-}
-
-.card-info h3 {
-  font-size: clamp(1.2rem, 1.9vw, 1.6rem);
-}
-
-.card-tag {
-  margin-top: 8px;
-  color: var(--soft);
-  font-weight: 300;
-}
-
-.card-meta {
-  display: flex;
-  justify-content: space-between;
-  gap: 16px;
-  margin-top: 14px;
-  font-size: 0.74rem;
+  top: 0;
+  left: 0;
+  padding: 7px 14px 6px;
+  background: var(--taupe);
+  font-size: 0.62rem;
   font-weight: 500;
-  letter-spacing: 0.2em;
+  letter-spacing: 0.22em;
+  line-height: 1;
   text-transform: uppercase;
 }
 
-.card-meta span + span {
-  color: var(--soft);
-}
-
-.cards-solo .card {
-  display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
-  align-items: center;
-  gap: clamp(24px, 5vw, 72px);
-}
-
-.cards-solo .card-info h3 {
-  font-size: clamp(1.7rem, 3vw, 2.6rem);
+.tile-price {
+  font-size: 0.8rem;
 }
 
 .blurb {
-  padding: 0 var(--pad) clamp(24px, 4vw, 56px);
+  padding: 0 var(--pad) clamp(64px, 8vw, 120px);
 }
 
 .blurb p {
@@ -488,10 +474,6 @@ p {
   font-size: clamp(1.35rem, 2.4vw, 2rem);
   font-weight: 300;
   line-height: 1.35;
-}
-
-.shelf .board {
-  margin: 0;
 }
 
 .empty {
@@ -532,6 +514,7 @@ p {
 .gallery-main {
   position: absolute;
   z-index: 1;
+  cursor: zoom-in;
   inset: 9%;
   width: 82%;
   height: 82%;
@@ -544,6 +527,127 @@ p {
   flex-wrap: wrap;
   gap: 12px;
   margin-top: 12px;
+}
+
+.zoom-open,
+.zoom-close,
+.zoom-prev,
+.zoom-next {
+  position: absolute;
+  z-index: 2;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.zoom-open {
+  right: 4px;
+  bottom: 4px;
+}
+
+.zoom-open span,
+.zoom-close span {
+  position: absolute;
+  top: 21px;
+  left: 12px;
+  right: 12px;
+  height: 1px;
+  background: var(--ink);
+}
+
+.zoom-open span:last-child {
+  transform: rotate(90deg);
+}
+
+.zoom {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: none;
+  background: var(--cream);
+}
+
+.zoom.is-open {
+  display: block;
+}
+
+.zoom-pan {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  overflow: auto;
+  overscroll-behavior: contain;
+  cursor: zoom-in;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.zoom-pan img {
+  margin: auto;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.zoom-pan.is-zoomed {
+  cursor: zoom-out;
+}
+
+.zoom-pan.is-zoomed img {
+  max-width: none;
+  max-height: none;
+}
+
+.zoom-close {
+  top: 14px;
+  right: calc(var(--pad) - 8px);
+}
+
+.zoom-close span {
+  left: 8px;
+  right: 8px;
+}
+
+.zoom-close span:first-child {
+  transform: rotate(45deg);
+}
+
+.zoom-close span:last-child {
+  transform: rotate(-45deg);
+}
+
+.zoom-prev,
+.zoom-next {
+  top: calc(50% - 22px);
+}
+
+.zoom-prev {
+  left: 8px;
+}
+
+.zoom-next {
+  right: 8px;
+}
+
+.zoom-prev::before,
+.zoom-next::before {
+  content: "";
+  position: absolute;
+  top: 16px;
+  left: 18px;
+  width: 11px;
+  height: 11px;
+  border-left: 1px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+  transform: rotate(45deg);
+}
+
+.zoom-next::before {
+  left: 14px;
+  transform: rotate(225deg);
 }
 
 .thumb {
@@ -987,7 +1091,8 @@ p {
     width: 68px;
   }
 
-  .board {
+  .board,
+  .mix {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 28px 14px;
   }

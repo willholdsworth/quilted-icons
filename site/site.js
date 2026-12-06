@@ -66,3 +66,113 @@ if (toggle && menu) {
     if (event.key === 'Escape') setMenu(false);
   });
 }
+
+const filters = [...document.querySelectorAll('.filter button')];
+
+filters.forEach((button) => {
+  button.addEventListener('click', () => {
+    filters.forEach((other) => other.setAttribute('aria-pressed', String(other === button)));
+    document.querySelectorAll('.mix [data-status]').forEach((tile) => {
+      tile.hidden = button.dataset.show !== 'all' && tile.dataset.status !== button.dataset.show;
+    });
+  });
+});
+
+const opener = document.querySelector('.zoom-open');
+
+if (main && opener) {
+  const numberOf = (src) => (src.match(/\/(\d+)-(?:720|1440)\.webp/) || [])[1];
+  const photos = thumbs.length ? thumbs.map((thumb) => thumb.dataset.n) : [numberOf(main.getAttribute('src'))];
+  const fullUrl = (n) => main.getAttribute('src').replace(/\/\d+-(?:720|1440)\.webp/, `/${n}-full.webp`);
+  let box;
+  let pan;
+  let image;
+  let index = 0;
+  let start = null;
+  let moved = false;
+  let returnTo = null;
+
+  const show = (next) => {
+    index = (next + photos.length) % photos.length;
+    pan.classList.remove('is-zoomed');
+    image.style.width = '';
+    image.src = fullUrl(photos[index]);
+  };
+
+  const close = () => {
+    box.classList.remove('is-open');
+    document.body.classList.remove('zoom-lock');
+    if (returnTo) returnTo.focus();
+  };
+
+  const build = () => {
+    box = document.createElement('div');
+    box.className = 'zoom';
+    box.setAttribute('role', 'dialog');
+    box.setAttribute('aria-modal', 'true');
+    box.setAttribute('aria-label', 'Photo viewer');
+    box.innerHTML = '<div class="zoom-pan"><img alt="" draggable="false"></div>'
+      + '<button class="zoom-close" type="button" aria-label="Close"><span></span><span></span></button>'
+      + (photos.length > 1 ? '<button class="zoom-prev" type="button" aria-label="Previous photo"></button><button class="zoom-next" type="button" aria-label="Next photo"></button>' : '');
+    document.body.append(box);
+    pan = box.querySelector('.zoom-pan');
+    image = pan.querySelector('img');
+    box.querySelector('.zoom-close').addEventListener('click', close);
+    if (photos.length > 1) {
+      box.querySelector('.zoom-prev').addEventListener('click', () => show(index - 1));
+      box.querySelector('.zoom-next').addEventListener('click', () => show(index + 1));
+    }
+    pan.addEventListener('pointerdown', (event) => {
+      start = { x: event.clientX, y: event.clientY, left: pan.scrollLeft, top: pan.scrollTop };
+      moved = false;
+    });
+    pan.addEventListener('pointermove', (event) => {
+      if (!start) return;
+      const dx = event.clientX - start.x;
+      const dy = event.clientY - start.y;
+      if (Math.abs(dx) + Math.abs(dy) > 6) moved = true;
+      if (event.pointerType === 'mouse' && pan.classList.contains('is-zoomed')) {
+        pan.scrollLeft = start.left - dx;
+        pan.scrollTop = start.top - dy;
+      }
+    });
+    window.addEventListener('pointerup', () => {
+      start = null;
+    });
+    pan.addEventListener('click', (event) => {
+      if (moved) return;
+      if (pan.classList.contains('is-zoomed')) {
+        pan.classList.remove('is-zoomed');
+        image.style.width = '';
+        return;
+      }
+      const fitted = image.getBoundingClientRect();
+      const fx = (event.clientX - fitted.left) / fitted.width;
+      const fy = (event.clientY - fitted.top) / fitted.height;
+      const width = Math.max(image.naturalWidth, fitted.width * 1.8);
+      pan.classList.add('is-zoomed');
+      image.style.width = `${width}px`;
+      pan.scrollLeft = fx * width - pan.clientWidth / 2;
+      pan.scrollTop = fy * width * (fitted.height / fitted.width) - pan.clientHeight / 2;
+    });
+    document.addEventListener('keydown', (event) => {
+      if (!box.classList.contains('is-open')) return;
+      if (event.key === 'Escape') close();
+      if (event.key === 'ArrowLeft') show(index - 1);
+      if (event.key === 'ArrowRight') show(index + 1);
+    });
+  };
+
+  const open = (trigger) => {
+    if (!box) build();
+    returnTo = trigger;
+    const current = thumbs.findIndex((thumb) => thumb.hasAttribute('aria-current'));
+    box.classList.add('is-open');
+    document.body.classList.add('zoom-lock');
+    show(current > -1 ? current : 0);
+    box.querySelector('.zoom-close').focus();
+  };
+
+  opener.addEventListener('click', () => open(opener));
+  main.addEventListener('click', () => open(opener));
+}
