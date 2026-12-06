@@ -1,0 +1,24 @@
+name: Fetch original site assets
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - .github/workflows/fetch-original.yml
+      - scripts/fetch-original.mjs
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node scripts/fetch-original.mjs
+      - run: |
+          git config user.name "quilted-icons-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add original-site
+          git diff --cached --quiet || git commit -m "Import original site assets"
+          git push
