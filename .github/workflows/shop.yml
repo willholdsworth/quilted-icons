@@ -1,0 +1,90 @@
+name: Shop
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - original-site/**
+      - README.md
+      - scripts/fetch-original.mjs
+      - .github/workflows/fetch-original.yml
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+  actions: write
+concurrency:
+  group: shop
+  cancel-in-progress: false
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    outputs:
+      deploy: ${{ steps.decide.outputs.deploy }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          url=$(gh api "repos/${{ github.repository }}/pages" --jq .html_url 2>/dev/null || true)
+          case "$url" in
+            http*) echo "url=${url%/}" >> "$GITHUB_OUTPUT"; echo "on=true" >> "$GITHUB_OUTPUT" ;;
+            *) echo "on=false" >> "$GITHUB_OUTPUT"; echo "::warning::GitHub Pages is not switched on yet. Go to Settings, Pages and set Source to GitHub Actions." ;;
+          esac
+      - name: Check Stripe for sales and new quilts
+        env:
+          STRIPE_SECRET_KEY: ${{ secrets.STRIPE_SECRET_KEY }}
+          SITE_URL: ${{ steps.pages.outputs.url }}
+        run: node scripts/sync.mjs
+      - id: decide
+        if: always()
+        run: |
+          changed=false
+          git add data/state.json
+          if ! git diff --cached --quiet; then
+            git config user.name "quilted-icons-bot"
+            git config user.email "actions@users.noreply.github.com"
+            git commit -m "Update shop state"
+            git pull --rebase
+            git push
+            changed=true
+          fi
+          if [ "${{ steps.pages.outputs.on }}" = "true" ] && { [ "$changed" = "true" ] || [ "${{ github.event_name }}" != "schedule" ]; }; then
+            echo "deploy=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "deploy=false" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Keep the schedule alive
+        if: github.event_name == 'schedule'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/shop.yml/enable" || true
+  deploy:
+    needs: sync
+    if: needs.sync.outputs.deploy == 'true'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - id: pages
+        uses: actions/configure-pages@v5
+      - run: node scripts/build.mjs
+        env:
+          SITE_URL: ${{ steps.pages.outputs.base_url }}
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+      - id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,9 @@
+Name: Quilt Name
+Tagline: One short line about it
+Price: 300
+Size: 150 x 120 cm
+Materials: 100% cotton
+Care: Machine washable at 30° and line dry
+Status:
+
+Write the description here. Leave a blank line between paragraphs.

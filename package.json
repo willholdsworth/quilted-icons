@@ -1,0 +1,15 @@
+{
+  "name": "quilted-icons",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "sync": "node scripts/sync.mjs",
+    "build": "node scripts/build.mjs",
+    "test": "node scripts/test.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/bodoni-moda": "^5.0.0",
+    "@fontsource-variable/jost": "^5.0.0",
+    "sharp": "^0.33.5"
+  }
+}
