@@ -323,11 +323,11 @@ p {
 }
 
 .hero {
-  --piece: clamp(200px, 25vw, 380px);
+  --piece: clamp(190px, 21vw, 320px);
   position: relative;
   display: grid;
   grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
-  min-height: clamp(440px, min(48vw, 76vh), 720px);
+  min-height: clamp(440px, min(50vw, 80vh), 760px);
   overflow: hidden;
 }
 
@@ -339,16 +339,16 @@ p {
 }
 
 .hero-thread .block {
-  inset: auto -6% -8% auto;
-  width: clamp(280px, 36vw, 540px);
-  height: clamp(280px, 36vw, 540px);
+  inset: auto auto -6% 3%;
+  width: clamp(260px, 32vw, 480px);
+  height: clamp(260px, 32vw, 480px);
 }
 
 .hero-copy {
   position: relative;
   z-index: 1;
   align-self: start;
-  padding: clamp(40px, 7vw, 112px) clamp(16px, 2vw, 32px) 0 var(--pad);
+  padding: clamp(32px, 5vw, 80px) clamp(16px, 2vw, 32px) clamp(20px, 3vw, 44px) var(--pad);
 }
 
 .hero h1 {
@@ -421,13 +421,10 @@ p {
 }
 
 .hero-piece {
-  position: absolute;
-  z-index: 2;
-  left: 41%;
-  bottom: clamp(12px, 2.4vw, 40px);
+  position: relative;
   width: var(--piece);
   aspect-ratio: 1;
-  transform: translateX(-62%);
+  margin: clamp(8px, 1.6vw, 24px) 0 0 calc(var(--piece) * -0.07);
 }
 
 .banner-piece {
@@ -1171,7 +1168,7 @@ p {
   }
 
   .hero {
-    --piece: 42vw;
+    --piece: 56vw;
     display: flex;
     flex-direction: column;
     min-height: 0;
@@ -1182,21 +1179,8 @@ p {
     height: 70vw;
   }
 
-  .banner-dots {
-    right: auto;
-    left: calc(var(--pad) - 4px);
-  }
-
   .hero-copy {
-    padding: calc(var(--piece) * 0.42 + 8px) var(--pad) 8px;
-  }
-
-  .hero-piece {
-    left: auto;
-    right: var(--pad);
-    top: calc(70vw - var(--piece) * 0.58);
-    bottom: auto;
-    transform: none;
+    padding: 36px var(--pad) 0;
   }
 
   .hero-thread {
@@ -1204,7 +1188,9 @@ p {
   }
 
   .hero-thread .block {
-    inset: auto -12% -20% auto;
+    inset: auto auto -8% 6%;
+    width: 78vw;
+    height: 78vw;
   }
 
   .shipping {

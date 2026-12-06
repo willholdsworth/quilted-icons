@@ -213,14 +213,14 @@ const homeBody = `<section class="hero"${banner.length > 1 ? ' data-banner' : ''
   <div class="hero-copy">
     <h1>Milestones made memorable</h1>
     <p>${esc(config.strapline).replace('quilts ', 'quilts<br>')}.</p>
+  ${pieces.length ? `<div class="hero-piece">
+${banner.map((slide, i) => (slide.quilt && slide.quilt.pics[0] ? `    <a class="banner-piece${i === 0 ? ' is-on' : ''}" href="${quiltUrl(slide.quilt)}" aria-label="${esc(slide.quilt.name)}">${img(slide.quilt, slide.quilt.pics[0], '(min-width: 900px) 27vw, 44vw', { eager: i === 0, alt: '' })}</a>` : '    <span class="banner-piece"></span>')).join('\n')}
+  </div>` : ''}
   </div>
   <div class="banner">
 ${banner.map((slide, i) => `    <div class="banner-slide${i === 0 ? ' is-on' : ''}"><img src="${url(`/assets/img/banner-${slide.n}-1800.webp`)}" srcset="${url(`/assets/img/banner-${slide.n}-900.webp`)} 900w, ${url(`/assets/img/banner-${slide.n}-1800.webp`)} 1800w" sizes="(min-width: 900px) 62vw, 140vw" width="1376" height="768" alt="${esc(slide.alt || '')}" style="object-position:${esc(slide.focus || '50% 50%')}"${i === 0 ? ' fetchpriority="high"' : ' loading="lazy"'}></div>`).join('\n')}
     ${banner.length > 1 ? `<div class="banner-dots">${banner.map((slide, i) => `<button type="button" aria-label="Show photo ${i + 1}" aria-pressed="${i === 0}"></button>`).join('')}</div>` : ''}
   </div>
-  ${pieces.length ? `<div class="hero-piece">
-${banner.map((slide, i) => (slide.quilt && slide.quilt.pics[0] ? `    <a class="banner-piece${i === 0 ? ' is-on' : ''}" href="${quiltUrl(slide.quilt)}" aria-label="${esc(slide.quilt.name)}">${img(slide.quilt, slide.quilt.pics[0], '(min-width: 900px) 27vw, 44vw', { eager: i === 0, alt: '' })}</a>` : '    <span class="banner-piece"></span>')).join('\n')}
-  </div>` : ''}
 </section>
 <section class="shelf" id="quilts">
   <div class="shelf-head">
