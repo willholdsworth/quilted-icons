@@ -174,6 +174,17 @@ const write = async (route, html) => {
   await writeFile(file, html);
 };
 
+const tiles = homes.map((q, i) => {
+  const group = Math.floor(i / 5);
+  const big = i % 5 === 0 && homes.length - group * 5 >= 5;
+  const n = big ? q.pics[q.pics.length - 1] : q.pics[0];
+  return `<a class="tile${big ? ' tile-big' : ''}${big && group % 2 === 1 ? ' tile-right' : ''}" href="${quiltUrl(q)}">
+    <span class="tile-frame">${n ? img(q, n, big ? '(min-width: 900px) 50vw, 100vw' : '(min-width: 900px) 25vw, 50vw', { cls: big ? 'tile-swatch' : '' }) : ''}</span>
+    <span class="tile-name">${esc(q.name)}</span>${q.soldAt ? `
+    <span class="tile-date">${monthYear(q.soldAt)}</span>` : ''}
+  </a>`;
+});
+
 const hero = available[0] || homes[0];
 const count = available.length;
 const homeBody = `<section class="hero">
@@ -191,7 +202,17 @@ const homeBody = `<section class="hero">
   ${count ? `<div class="cards${count === 1 ? ' cards-solo' : ''}">
 ${available.map(card).join('\n')}
   </div>` : `<p class="empty">Every quilt has found a home. New ones are listed as soon as they are finished.</p>`}
-</section>`;
+</section>
+<section class="blurb">
+  <p>Quilted Icons is run by Jenny, with quilts of her own and from local quilters. Each one is made once, by hand, and never repeated.</p>
+  <a class="link" href="${url('/about/')}">About us</a>
+</section>
+${homes.length ? `<section class="shelf">
+  <h2>Found homes</h2>
+  <div class="board">
+  ${tiles.join('\n  ')}
+  </div>
+</section>` : ''}`;
 
 await write('/', layout({
   title: `${config.name} | ${config.strapline}`,
@@ -248,17 +269,6 @@ ${specs.map(([k, v]) => `      <div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join
     current: q.sold ? 'homes' : 'quilts'
   }));
 }
-
-const tiles = homes.map((q, i) => {
-  const group = Math.floor(i / 5);
-  const big = i % 5 === 0 && homes.length - group * 5 >= 5;
-  const n = big ? q.pics[q.pics.length - 1] : q.pics[0];
-  return `<a class="tile${big ? ' tile-big' : ''}${big && group % 2 === 1 ? ' tile-right' : ''}" href="${quiltUrl(q)}">
-    <span class="tile-frame">${n ? img(q, n, big ? '(min-width: 900px) 50vw, 100vw' : '(min-width: 900px) 25vw, 50vw', { cls: big ? 'tile-swatch' : '' }) : ''}</span>
-    <span class="tile-name">${esc(q.name)}</span>${q.soldAt ? `
-    <span class="tile-date">${monthYear(q.soldAt)}</span>` : ''}
-  </a>`;
-});
 
 await write('/found-homes/', layout({
   title: `Found homes | ${config.name}`,
