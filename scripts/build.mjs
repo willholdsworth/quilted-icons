@@ -72,12 +72,20 @@ for (const name of ['jenny-and-dexter', 'maker']) {
     .webp({ quality: 78 })
     .toFile(path.join(DIST, 'assets', 'img', `${name}.webp`));
 }
-for (const w of [900, 1800]) {
-  await sharp(path.join(ROOT, 'site', 'img', 'hero.jpg'))
-    .resize(w, null, { withoutEnlargement: true })
-    .webp({ quality: 80 })
-    .toFile(path.join(DIST, 'assets', 'img', `hero-${w}.webp`));
+const banner = [];
+for (const [i, slide] of (config.banner || []).entries()) {
+  for (const w of [900, 1800]) {
+    await sharp(path.join(ROOT, 'site', 'img', 'banner', slide.image))
+      .resize(w, null, { withoutEnlargement: true })
+      .webp({ quality: 80 })
+      .toFile(path.join(DIST, 'assets', 'img', `banner-${i + 1}-${w}.webp`));
+  }
+  banner.push({ ...slide, n: i + 1, quilt: all.find((q) => q.slug === slide.quilt) });
 }
+await sharp(path.join(ROOT, 'site', 'img', 'box.png'))
+  .resize(400, 400, { fit: 'inside', withoutEnlargement: true })
+  .webp({ quality: 84, alphaQuality: 92 })
+  .toFile(path.join(DIST, 'assets', 'img', 'box.webp'));
 await copyFile(path.join(ROOT, 'site', 'img', 'favicon.svg'), path.join(DIST, 'assets', 'img', 'favicon.svg'));
 
 const fonts = [
@@ -153,7 +161,7 @@ ${body}
 <footer class="footer">
   <div class="footer-brand">${mark}${wordmark}</div>
   <nav class="footer-nav" aria-label="Footer">
-    <a href="${url('/contact/')}#faq">Shipping and returns</a>
+    <a href="${url('/contact/')}#shipping">Shipping and returns</a>
     <a href="mailto:${esc(config.email)}">${esc(config.email)}</a>
   </nav>
   <p class="footer-small">&copy; ${new Date().getFullYear()} ${esc(config.name)}</p>
@@ -199,12 +207,21 @@ const mixTile = (q, i) => `<a class="tile" data-status="${q.sold ? 'sold' : 'sal
 
 const hero = available[0] || homes[0];
 const count = available.length;
-const homeBody = `<section class="hero">
-  <img class="hero-photo" src="${url('/assets/img/hero-1800.webp')}" srcset="${url('/assets/img/hero-900.webp')} 900w, ${url('/assets/img/hero-1800.webp')} 1800w" sizes="(min-width: 900px) 100vw, 180vw" width="1792" height="592" alt="A mother and baby sitting on a patchwork quilt in a sunlit nursery" fetchpriority="high">
-  <div class="hero-copy">
-    ${block('sew-hero', 1)}
-    <h1>Milestones made memorable</h1>
-    <p>${esc(config.strapline).replace('quilts ', 'quilts<br>')}.</p>
+const pieces = banner.filter((slide) => slide.quilt && slide.quilt.pics[0]);
+const homeBody = `<section class="hero"${banner.length > 1 ? ' data-banner' : ''}>
+  <div class="banner">
+${banner.map((slide, i) => `    <div class="banner-slide${i === 0 ? ' is-on' : ''}"><img src="${url(`/assets/img/banner-${slide.n}-1800.webp`)}" srcset="${url(`/assets/img/banner-${slide.n}-900.webp`)} 900w, ${url(`/assets/img/banner-${slide.n}-1800.webp`)} 1800w" sizes="(min-width: 900px) 100vw, 140vw" width="1376" height="768" alt="${esc(slide.alt || '')}" style="object-position:${esc(slide.focus || '50% 50%')}"${i === 0 ? ' fetchpriority="high"' : ' loading="lazy"'}></div>`).join('\n')}
+    ${banner.length > 1 ? `<div class="banner-dots">${banner.map((slide, i) => `<button type="button" aria-label="Show photo ${i + 1}" aria-pressed="${i === 0}"></button>`).join('')}</div>` : ''}
+  </div>
+  <div class="hero-row">
+    <div class="hero-thread">${block('sew-hero', 1)}</div>
+    <div class="hero-copy">
+      <h1>Milestones made memorable</h1>
+      <p>${esc(config.strapline).replace('quilts ', 'quilts<br>')}.</p>
+    </div>
+    ${pieces.length ? `<div class="hero-piece">
+${banner.map((slide, i) => (slide.quilt && slide.quilt.pics[0] ? `      <a class="banner-piece${i === 0 ? ' is-on' : ''}" href="${quiltUrl(slide.quilt)}">${img(slide.quilt, slide.quilt.pics[0], '(min-width: 900px) 27vw, 44vw', { eager: i === 0 })}<span class="tile-name">${esc(slide.quilt.name)}</span><span class="tile-date">${slide.quilt.sold ? 'Sold' : esc(slide.quilt.priceLabel)}</span></a>` : '      <span class="banner-piece"></span>')).join('\n')}
+    </div>` : ''}
   </div>
 </section>
 <section class="shelf" id="quilts">
@@ -349,6 +366,14 @@ await write('/contact/', layout({
   <div class="faq" id="faq">
     <h2>FAQ(uilt)s</h2>
 ${faqs.map(([q, a]) => `    <details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('\n')}
+  </div>
+</section>
+<section class="shipping" id="shipping">
+  <img src="${url('/assets/img/box.webp')}" alt="A quilt packed in a Quilted Icons box with a care card on top" width="331" height="400" loading="lazy">
+  <div>
+    <h2>Shipping and returns</h2>
+    <p>UK mainland delivery is free. Your quilt is boxed with a care card and sent the next working day by Royal Mail, with tracking emailed as it leaves.</p>
+    <p>Changed your mind? Return it within 14 days for a full refund.</p>
   </div>
 </section>`
 }));

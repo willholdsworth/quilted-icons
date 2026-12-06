@@ -21,6 +21,10 @@ To hide a quilt completely use `Status: Hidden`.
 
 To put a returned quilt back on sale, remove that quilt's entry from `data/state.json` and clear its `Status:` line. It gets a fresh checkout.
 
+## CHANGE THE BANNER
+
+The fading banner on the home page is listed under `banner` in `site.config.json`, in the order the photos appear. To add one, drop a wide photo into `site/img/banner/` and add a line with its file name, the folder name of the quilt it shows, a short description, and `focus` (which part of the photo to keep in view when it is cropped, as left and top percentages).
+
 ## ONE TIME SETUP
 
 1. Settings, Pages, set Source to GitHub Actions. On a free GitHub plan the repo has to be public for this.

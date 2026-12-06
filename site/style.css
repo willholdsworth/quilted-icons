@@ -322,39 +322,144 @@ p {
   overflow: hidden;
 }
 
-.hero-photo {
-  width: 100%;
-  aspect-ratio: 1792 / 592;
-  object-fit: cover;
-  object-position: 74% 50%;
+.hero {
+  --piece: clamp(190px, 26vw, 390px);
+  --drop: clamp(32px, 5vw, 72px);
 }
 
-.hero-copy {
+.banner {
   position: relative;
+  height: clamp(260px, min(38vw, 56vh), 560px);
   overflow: hidden;
-  padding: clamp(40px, 6vw, 88px) var(--pad) clamp(16px, 3vw, 40px);
+  background: var(--sand);
 }
 
-.hero-copy .block {
-  inset: 10% -3% auto auto;
+.banner-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 2.2s ease;
+}
+
+.banner-slide.is-on {
+  opacity: 1;
+}
+
+.banner-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.banner-dots {
+  position: absolute;
+  left: calc(var(--pad) - 4px);
+  bottom: 10px;
+  z-index: 2;
+  display: flex;
+}
+
+.banner-dots button {
+  width: 36px;
+  height: 32px;
+  padding: 0 4px;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.banner-dots button::before {
+  content: "";
+  display: block;
+  height: 1px;
+  background: #fff;
+  opacity: 0.55;
+  transition: opacity 0.4s;
+}
+
+.banner-dots button[aria-pressed="true"]::before {
+  height: 2px;
+  opacity: 1;
+}
+
+.hero-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: clamp(20px, 4vw, 64px);
+  padding: var(--drop) var(--pad) clamp(8px, 2vw, 24px);
+}
+
+.hero-thread {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.hero-thread .block {
+  inset: 12% 2% auto auto;
   width: clamp(240px, 40vw, 580px);
   height: clamp(240px, 40vw, 580px);
 }
 
-.hero h1 {
+.hero-copy {
   position: relative;
-  font-size: clamp(2.3rem, 5.4vw, 5.1rem);
+}
+
+.hero h1 {
+  font-size: clamp(2.2rem, 5.2vw, 5rem);
   letter-spacing: 0.07em;
   line-height: 1.04;
 }
 
 .hero-copy p {
-  position: relative;
   margin-top: 26px;
   color: var(--soft);
   font-size: clamp(1.1rem, 1.6vw, 1.4rem);
   font-weight: 300;
   line-height: 1.4;
+}
+
+.hero-piece {
+  position: relative;
+  z-index: 2;
+  width: var(--piece);
+  height: calc(var(--piece) + 64px);
+  margin-top: calc(var(--piece) * -0.55 - var(--drop));
+}
+
+.banner-piece {
+  position: absolute;
+  inset: 0;
+  display: block;
+  text-decoration: none;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 2.2s ease, visibility 2.2s;
+}
+
+.banner-piece.is-on {
+  opacity: 1;
+  visibility: visible;
+}
+
+.banner-piece img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: contain;
+  filter: drop-shadow(0 22px 26px rgba(28, 28, 39, 0.3));
+}
+
+.banner-piece .tile-name,
+.banner-piece .tile-date {
+  display: block;
+  text-align: center;
+}
+
+.banner-piece .tile-name {
+  margin-top: 4px;
 }
 
 .shelf {
@@ -957,6 +1062,35 @@ p {
   color: var(--soft);
 }
 
+.shipping {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(24px, 6vw, 96px);
+  padding: clamp(40px, 6vw, 88px) var(--pad);
+  background: var(--sand);
+}
+
+.shipping img {
+  width: clamp(180px, 22vw, 280px);
+  filter: drop-shadow(0 18px 20px rgba(28, 28, 39, 0.22));
+}
+
+.shipping h2 {
+  margin-bottom: 22px;
+  font-size: clamp(1.5rem, 2.8vw, 2.3rem);
+}
+
+.shipping p {
+  max-width: 48ch;
+  font-size: 1.1rem;
+  font-weight: 300;
+}
+
+.shipping p + p {
+  margin-top: 0.8em;
+}
+
 .notice {
   display: flex;
   flex-direction: column;
@@ -1047,8 +1181,31 @@ p {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .hero-photo {
-    aspect-ratio: 4 / 3;
+  .banner {
+    height: 68vw;
+  }
+
+  .hero {
+    --piece: 42vw;
+  }
+
+  .hero-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+
+  .hero-piece {
+    order: -1;
+    justify-self: end;
+    margin-top: calc(var(--piece) * -0.5 - var(--drop));
+  }
+
+  .hero-thread .block {
+    inset: 30% -10% auto auto;
+  }
+
+  .shipping {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .gallery {
@@ -1092,7 +1249,8 @@ p {
   }
 
   .tile-frame img,
-  .card-frame img {
+  .banner-slide,
+  .banner-piece {
     transition: none;
   }
 }

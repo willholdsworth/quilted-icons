@@ -4,6 +4,22 @@
   "email": "info@quiltedicons.com",
   "url": "https://quiltedicons.com",
   "currency": "gbp",
-  "shipTo": ["GB"],
-  "soldMessage": "This quilt has just found a home. Every Quilted Icons quilt is a one off, so it is no longer available."
+  "shipTo": [
+    "GB"
+  ],
+  "soldMessage": "This quilt has just found a home. Every Quilted Icons quilt is a one off, so it is no longer available.",
+  "banner": [
+    {
+      "image": "mother-and-baby.jpg",
+      "quilt": "strawberry-dream",
+      "alt": "A mother and baby sitting on a coral patchwork quilt in a sunlit nursery",
+      "focus": "62% 55%"
+    },
+    {
+      "image": "fireside-sofa.jpg",
+      "quilt": "blue-heirloom",
+      "alt": "A couple on a sofa by the fire with a blue and white quilt over their laps",
+      "focus": "38% 70%"
+    }
+  ]
 }

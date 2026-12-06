@@ -176,3 +176,43 @@ if (main && opener) {
   opener.addEventListener('click', () => open(opener));
   main.addEventListener('click', () => open(opener));
 }
+
+const hero = document.querySelector('[data-banner]');
+
+if (hero) {
+  const slides = [...hero.querySelectorAll('.banner-slide')];
+  const pieces = [...hero.querySelectorAll('.banner-piece')];
+  const dots = [...hero.querySelectorAll('.banner-dots button')];
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let at = 0;
+  let timer = null;
+  let held = false;
+
+  const go = (next) => {
+    at = (next + slides.length) % slides.length;
+    [slides, pieces].forEach((set) => set.forEach((el, i) => el.classList.toggle('is-on', i === at)));
+    dots.forEach((dot, i) => dot.setAttribute('aria-pressed', String(i === at)));
+  };
+  const stop = () => {
+    clearInterval(timer);
+    timer = null;
+  };
+  const play = () => {
+    if (still || held || timer || document.hidden) return;
+    timer = setInterval(() => go(at + 1), 7000);
+  };
+
+  dots.forEach((dot, i) => {
+    dot.addEventListener('click', () => {
+      held = true;
+      stop();
+      go(i);
+    });
+  });
+  hero.addEventListener('pointerenter', stop);
+  hero.addEventListener('pointerleave', play);
+  hero.addEventListener('focusin', stop);
+  hero.addEventListener('focusout', play);
+  document.addEventListener('visibilitychange', () => (document.hidden ? stop() : play()));
+  play();
+}
