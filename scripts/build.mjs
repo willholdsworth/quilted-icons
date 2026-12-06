@@ -10,7 +10,6 @@ const state = await loadState();
 const siteUrl = (process.env.SITE_URL || config.url).trim().replace(/\/+$/, '');
 const base = new URL(siteUrl).pathname.replace(/\/+$/, '');
 const CREAM = '#efe9e1';
-const LINEN = '#f7f3ed';
 
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const url = (p) => `${base}${p}`;
@@ -152,7 +151,7 @@ const layout = ({ title, description, route, image, body, current = '', cls = ''
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${full(route)}">
 ${image ? `<meta property="og:image" content="${full(image)}">\n<meta name="twitter:card" content="summary_large_image">` : ''}
-<meta name="theme-color" content="${LINEN}">
+<meta name="theme-color" content="${CREAM}">
 <link rel="icon" href="${url('/assets/img/favicon.svg')}" type="image/svg+xml">
 <link rel="preload" href="${url('/assets/fonts/bodoni-moda.woff2')}" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="${url('/assets/fonts/jost.woff2')}" as="font" type="font/woff2" crossorigin>
