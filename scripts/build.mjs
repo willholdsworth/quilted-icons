@@ -212,7 +212,7 @@ const homeBody = `<section class="hero"${banner.length > 1 ? ' data-banner' : ''
   <div class="hero-thread">${block('sew-hero', 1)}</div>
   <div class="hero-text">
     <h1>Milestones<br>made memorable</h1>
-    <p>${esc(config.strapline).replace('quilts ', 'quilts<br>')}.</p>
+    <p>${esc(config.strapline).replace('quilts ', 'quilts <br>')}.</p>
   </div>
   <div class="banner">
 ${banner.map((slide, i) => `    <div class="banner-slide${i === 0 ? ' is-on' : ''}"><img src="${url(`/assets/img/banner-${slide.n}-1800.webp`)}" srcset="${url(`/assets/img/banner-${slide.n}-900.webp`)} 900w, ${url(`/assets/img/banner-${slide.n}-1800.webp`)} 1800w" sizes="(min-width: 900px) 62vw, 160vw" width="1376" height="768" alt="${esc(slide.alt || '')}" style="object-position:${esc(slide.focus || '50% 50%')}"${i === 0 ? ' fetchpriority="high"' : ' loading="lazy"'}></div>`).join('\n')}

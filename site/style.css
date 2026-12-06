@@ -1175,30 +1175,35 @@ p {
   }
 
   .hero {
-    --piece: 64vw;
+    --piece: min(50vw, 28vh);
+    --piece: min(50vw, 28svh);
     display: flex;
     flex-direction: column;
-    min-height: 0;
+    height: calc(100vh - 80px);
+    height: calc(100svh - 80px);
+    min-height: 520px;
   }
 
   .hero-text {
     order: 1;
-    padding: 20px var(--pad) 30px;
+    flex: none;
+    padding: clamp(12px, 3vw, 28px) var(--pad) clamp(22px, 4vw, 40px);
     text-align: center;
   }
 
   .hero h1 {
-    font-size: 7.5vw;
+    font-size: min(7.5vw, 4rem);
     line-height: 1.12;
   }
 
   .hero-text p {
-    margin-top: 14px;
+    margin-top: clamp(12px, 2vw, 20px);
   }
 
   .banner {
     order: 2;
-    height: 78vw;
+    flex: 1 1 0;
+    min-height: 0;
   }
 
   .banner-dots {
@@ -1208,19 +1213,20 @@ p {
 
   .hero-piece {
     order: 3;
+    flex: none;
     align-self: center;
-    margin: calc(var(--piece) * -0.4) 0 0;
+    margin: calc(var(--piece) * -0.36) 0 10px;
   }
 
   .hero-thread {
     inset: auto 0 0 0;
-    height: calc(var(--piece) * 0.75);
+    height: calc(var(--piece) * 0.74);
   }
 
   .hero-thread .block {
-    inset: -40% auto auto 14%;
-    width: 72vw;
-    height: 72vw;
+    inset: -30% auto auto calc(50% - var(--piece) * 0.75);
+    width: calc(var(--piece) * 1.5);
+    height: calc(var(--piece) * 1.5);
   }
 
   .shipping {
@@ -1258,6 +1264,12 @@ p {
 
   .specs div {
     grid-template-columns: 7.5em 1fr;
+  }
+}
+
+@media (min-width: 600px) and (max-width: 899px) {
+  .hero-text p br {
+    display: none;
   }
 }
 
