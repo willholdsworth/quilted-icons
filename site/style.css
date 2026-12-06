@@ -332,19 +332,6 @@ p {
   overflow: hidden;
 }
 
-.hero-thread {
-  position: absolute;
-  inset: 0 0 0 59%;
-  overflow: hidden;
-  pointer-events: none;
-}
-
-.hero-thread .block {
-  inset: 3% auto auto 6%;
-  width: clamp(280px, 34vw, 520px);
-  height: clamp(280px, 34vw, 520px);
-}
-
 .hero-piece {
   position: relative;
   z-index: 1;
@@ -353,6 +340,12 @@ p {
   width: var(--piece);
   aspect-ratio: 1;
   margin: 16px 0 clamp(4px, 1vw, 16px) calc(clamp(28px, 4vw, 64px) - var(--piece) * 0.07);
+}
+
+.hero-piece .block {
+  inset: -14% auto auto -3%;
+  width: 150%;
+  height: 150%;
 }
 
 .hero-text {
@@ -1175,8 +1168,8 @@ p {
   }
 
   .hero {
-    --piece: min(50vw, 28vh);
-    --piece: min(50vw, 28svh);
+    --piece: min(54vw, 30vh);
+    --piece: min(54vw, 30svh);
     display: flex;
     flex-direction: column;
     height: calc(100vh - 80px);
@@ -1187,7 +1180,7 @@ p {
   .hero-text {
     order: 1;
     flex: none;
-    padding: clamp(12px, 3vw, 28px) var(--pad) clamp(22px, 4vw, 40px);
+    padding: clamp(12px, 3vw, 28px) var(--pad) clamp(10px, 2vw, 20px);
     text-align: center;
   }
 
@@ -1200,33 +1193,32 @@ p {
     margin-top: clamp(12px, 2vw, 20px);
   }
 
-  .banner {
+  .hero-piece {
     order: 2;
+    z-index: 2;
+    flex: none;
+    align-self: center;
+    margin: 0 0 calc(var(--piece) * -0.42);
+  }
+
+  .hero-piece .block {
+    inset: -24% auto auto -25%;
+    clip-path: inset(-60% 45.5% -60% -60%);
+  }
+
+  .banner-piece img {
+    filter: drop-shadow(0 14px 16px rgba(28, 28, 39, 0.22));
+  }
+
+  .banner {
+    order: 3;
     flex: 1 1 0;
     min-height: 0;
   }
 
   .banner-dots {
-    top: 6px;
-    bottom: auto;
-  }
-
-  .hero-piece {
-    order: 3;
-    flex: none;
-    align-self: center;
-    margin: calc(var(--piece) * -0.36) 0 10px;
-  }
-
-  .hero-thread {
-    inset: auto 0 0 0;
-    height: calc(var(--piece) * 0.74);
-  }
-
-  .hero-thread .block {
-    inset: -30% auto auto calc(50% - var(--piece) * 0.75);
-    width: calc(var(--piece) * 1.5);
-    height: calc(var(--piece) * 1.5);
+    top: auto;
+    bottom: 8px;
   }
 
   .shipping {

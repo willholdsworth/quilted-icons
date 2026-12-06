@@ -209,7 +209,6 @@ const hero = available[0] || homes[0];
 const count = available.length;
 const pieces = banner.filter((slide) => slide.quilt && slide.quilt.pics[0]);
 const homeBody = `<section class="hero"${banner.length > 1 ? ' data-banner' : ''}>
-  <div class="hero-thread">${block('sew-hero', 1)}</div>
   <div class="hero-text">
     <h1>Milestones<br>made memorable</h1>
     <p>${esc(config.strapline).replace('quilts ', 'quilts <br>')}.</p>
@@ -219,6 +218,7 @@ ${banner.map((slide, i) => `    <div class="banner-slide${i === 0 ? ' is-on' : '
     ${banner.length > 1 ? `<div class="banner-dots">${banner.map((slide, i) => `<button type="button" aria-label="Show photo ${i + 1}" aria-pressed="${i === 0}"></button>`).join('')}</div>` : ''}
   </div>
   ${pieces.length ? `<div class="hero-piece">
+    ${block('sew-hero', 1)}
 ${banner.map((slide, i) => (slide.quilt && slide.quilt.pics[0] ? `    <a class="banner-piece${i === 0 ? ' is-on' : ''}" href="${quiltUrl(slide.quilt)}" aria-label="${esc(slide.quilt.name)}">${img(slide.quilt, slide.quilt.pics[0], '(min-width: 900px) 27vw, 70vw', { eager: i === 0, alt: '' })}</a>` : '    <span class="banner-piece"></span>')).join('\n')}
   </div>` : ''}
 </section>
