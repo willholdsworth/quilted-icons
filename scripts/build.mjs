@@ -72,6 +72,12 @@ for (const name of ['jenny-and-dexter', 'maker']) {
     .webp({ quality: 78 })
     .toFile(path.join(DIST, 'assets', 'img', `${name}.webp`));
 }
+for (const w of [900, 1800]) {
+  await sharp(path.join(ROOT, 'site', 'img', 'hero.jpg'))
+    .resize(w, null, { withoutEnlargement: true })
+    .webp({ quality: 80 })
+    .toFile(path.join(DIST, 'assets', 'img', `hero-${w}.webp`));
+}
 await copyFile(path.join(ROOT, 'site', 'img', 'favicon.svg'), path.join(DIST, 'assets', 'img', 'favicon.svg'));
 
 const fonts = [
@@ -194,14 +200,12 @@ const mixTile = (q, i) => `<a class="tile" data-status="${q.sold ? 'sold' : 'sal
 const hero = available[0] || homes[0];
 const count = available.length;
 const homeBody = `<section class="hero">
+  <img class="hero-photo" src="${url('/assets/img/hero-1800.webp')}" srcset="${url('/assets/img/hero-900.webp')} 900w, ${url('/assets/img/hero-1800.webp')} 1800w" sizes="(min-width: 900px) 100vw, 180vw" width="1792" height="592" alt="A mother and baby sitting on a patchwork quilt in a sunlit nursery" fetchpriority="high">
   <div class="hero-copy">
+    ${block('sew-hero', 1)}
     <h1>Milestones made memorable</h1>
-    <p>${esc(config.strapline)}.</p>
+    <p>${esc(config.strapline).replace('quilts ', 'quilts<br>')}.</p>
   </div>
-  ${hero && hero.pics[0] ? `<a class="hero-piece" href="${quiltUrl(hero)}" aria-label="${esc(hero.name)}">
-    ${block('sew-hero')}
-    ${img(hero, hero.pics[0], '(min-width: 900px) 48vw, 90vw', { eager: true })}
-  </a>` : ''}
 </section>
 <section class="shelf" id="quilts">
   <div class="shelf-head">
