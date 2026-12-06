@@ -1167,6 +1167,45 @@ p {
     grid-template-columns: minmax(0, 1fr);
   }
 
+  .shipping {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .gallery {
+    position: static;
+  }
+
+  .thumb {
+    width: 68px;
+  }
+
+  .board,
+  .mix {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px 14px;
+  }
+
+  .tile-big,
+  .tile-right {
+    grid-column: span 2;
+    grid-row: auto;
+  }
+
+  .tile-big .tile-frame {
+    flex: none;
+    aspect-ratio: 4 / 3;
+  }
+
+  .split-flip .split-photo {
+    order: 0;
+  }
+
+  .specs div {
+    grid-template-columns: 7.5em 1fr;
+  }
+}
+
+@media (max-width: 899px) and (orientation: portrait) {
   .hero {
     --piece: min(70vw, 37vh);
     --piece: min(70vw, 37svh);
@@ -1223,46 +1262,60 @@ p {
     top: auto;
     bottom: 8px;
   }
+}
 
-  .shipping {
-    grid-template-columns: minmax(0, 1fr);
+@media (orientation: landscape) and (max-height: 520px) {
+  .masthead {
+    padding-top: 8px;
+    padding-bottom: 8px;
   }
 
-  .gallery {
-    position: static;
+  .hero {
+    --piece: min(25vw, 72vh);
+    --piece: min(25vw, 72svh);
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) auto;
+    grid-template-rows: minmax(0, 1fr);
+    height: calc(100vh - 60px);
+    height: calc(100svh - 60px);
+    min-height: 180px;
   }
 
-  .thumb {
-    width: 68px;
+  .banner {
+    grid-row: 1;
   }
 
-  .board,
-  .mix {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 28px 14px;
+  .hero-text {
+    grid-row: 1;
+    align-self: center;
+    padding: 0 12px 0 clamp(16px, 3vw, 36px);
   }
 
-  .tile-big,
-  .tile-right {
-    grid-column: span 2;
-    grid-row: auto;
+  .hero h1 {
+    font-size: clamp(1.05rem, 3vw, 2.2rem);
   }
 
-  .tile-big .tile-frame {
-    flex: none;
-    aspect-ratio: 4 / 3;
+  .hero-text p {
+    margin-top: 10px;
+    font-size: clamp(0.8rem, 1.6vw, 1.05rem);
   }
 
-  .split-flip .split-photo {
-    order: 0;
+  .hero-piece {
+    grid-column: 3;
+    grid-row: 1;
+    align-self: center;
+    margin: 0 clamp(8px, 2vw, 28px) 0 0;
   }
 
-  .specs div {
-    grid-template-columns: 7.5em 1fr;
+  .hero-piece .block {
+    inset: -22% auto auto -22%;
+  }
+
+  .banner-piece img {
+    filter: drop-shadow(0 12px 14px rgba(28, 28, 39, 0.22));
   }
 }
 
-@media (min-width: 600px) and (max-width: 899px) {
+@media (min-width: 600px) and (max-width: 899px) and (orientation: portrait) {
   .hero-text p br {
     display: none;
   }
