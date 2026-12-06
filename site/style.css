@@ -1168,8 +1168,9 @@ p {
   }
 
   .hero {
-    --piece: min(54vw, 30vh);
-    --piece: min(54vw, 30svh);
+    --piece: min(70vw, 37vh);
+    --piece: min(70vw, 37svh);
+    --lift: calc(var(--piece) * -0.07);
     display: flex;
     flex-direction: column;
     height: calc(100vh - 80px);
@@ -1180,7 +1181,7 @@ p {
   .hero-text {
     order: 1;
     flex: none;
-    padding: clamp(12px, 3vw, 28px) var(--pad) clamp(10px, 2vw, 20px);
+    padding: clamp(12px, 3vw, 28px) var(--pad) 0;
     text-align: center;
   }
 
@@ -1198,12 +1199,14 @@ p {
     z-index: 2;
     flex: none;
     align-self: center;
-    margin: 0 0 calc(var(--piece) * -0.42);
+    margin: calc(var(--piece) * -0.07) 0 calc(var(--piece) * -0.42);
   }
 
   .hero-piece .block {
-    inset: -24% auto auto -25%;
-    clip-path: inset(-60% 45.5% -60% -60%);
+    inset: calc(var(--lift) * -1) auto auto calc(50% - 50vw);
+    width: 100vw;
+    height: 100vw;
+    clip-path: inset(-60% calc(100% - var(--piece) * 0.58 - var(--lift)) -60% -60%);
   }
 
   .banner-piece img {
