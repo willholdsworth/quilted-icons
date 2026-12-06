@@ -323,32 +323,35 @@ p {
 }
 
 .hero {
-  --piece: clamp(190px, 21vw, 320px);
+  --piece: clamp(220px, min(27vw, 42vh), 420px);
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
-  min-height: clamp(440px, min(50vw, 80vh), 760px);
+  grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr);
+  min-height: clamp(440px, min(52vw, 84vh), 800px);
   overflow: hidden;
 }
 
 .hero-thread {
   position: absolute;
-  inset: 0 59% 0 0;
+  inset: 0 0 0 59%;
   overflow: hidden;
   pointer-events: none;
 }
 
 .hero-thread .block {
-  inset: auto auto -6% 3%;
-  width: clamp(260px, 32vw, 480px);
-  height: clamp(260px, 32vw, 480px);
+  inset: 3% 4% auto auto;
+  width: clamp(280px, 34vw, 520px);
+  height: clamp(280px, 34vw, 520px);
 }
 
 .hero-copy {
   position: relative;
   z-index: 1;
-  align-self: start;
-  padding: clamp(32px, 5vw, 80px) clamp(16px, 2vw, 32px) clamp(20px, 3vw, 44px) var(--pad);
+  grid-column: 2;
+  grid-row: 1;
+  align-self: center;
+  padding: clamp(16px, 2vw, 32px) var(--pad) clamp(20px, 3vw, 44px) clamp(16px, 2vw, 32px);
+  text-align: right;
 }
 
 .hero h1 {
@@ -368,6 +371,8 @@ p {
 .banner {
   position: relative;
   z-index: 1;
+  grid-column: 1;
+  grid-row: 1;
   overflow: hidden;
   background: var(--sand);
 }
@@ -391,7 +396,7 @@ p {
 
 .banner-dots {
   position: absolute;
-  right: calc(var(--pad) - 4px);
+  left: calc(var(--pad) - 4px);
   bottom: 10px;
   z-index: 2;
   display: flex;
@@ -424,7 +429,7 @@ p {
   position: relative;
   width: var(--piece);
   aspect-ratio: 1;
-  margin: clamp(8px, 1.6vw, 24px) 0 0 calc(var(--piece) * -0.07);
+  margin: 0 calc(var(--piece) * -0.07) clamp(4px, 1vw, 16px) auto;
 }
 
 .banner-piece {
@@ -1168,7 +1173,7 @@ p {
   }
 
   .hero {
-    --piece: 56vw;
+    --piece: 66vw;
     display: flex;
     flex-direction: column;
     min-height: 0;
@@ -1180,7 +1185,12 @@ p {
   }
 
   .hero-copy {
-    padding: 36px var(--pad) 0;
+    padding: 20px var(--pad) 0;
+    text-align: left;
+  }
+
+  .hero-piece {
+    margin: 0 0 4px calc(var(--piece) * -0.07);
   }
 
   .hero-thread {
@@ -1188,9 +1198,9 @@ p {
   }
 
   .hero-thread .block {
-    inset: auto auto -8% 6%;
-    width: 78vw;
-    height: 78vw;
+    inset: 2% auto auto 4%;
+    width: 84vw;
+    height: 84vw;
   }
 
   .shipping {
