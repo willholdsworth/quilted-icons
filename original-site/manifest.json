@@ -1,0 +1,205 @@
+{
+  "pages": [
+    "https://quiltedicons.nicepage.io/",
+    "https://quiltedicons.nicepage.io/Quilted-Icons.html",
+    "https://quiltedicons.nicepage.io/ABOUT-US.html",
+    "https://quiltedicons.nicepage.io/CONTACT-US.html",
+    "https://quiltedicons.nicepage.io/QUILTS/LIBERTY-CORE.html",
+    "https://quiltedicons.nicepage.io/QUILTS/BLUE-HEIRLOOM.html",
+    "https://quiltedicons.nicepage.io/QUILTS/HONEY-GOOSE.html",
+    "https://quiltedicons.nicepage.io/QUILTS/HAND-DYED-CIRCUS.html",
+    "https://quiltedicons.nicepage.io/QUILTS/THE-HUNGRY-PICNIC.html",
+    "https://quiltedicons.nicepage.io/QUILTS/SCANDI-WINTER.html",
+    "https://quiltedicons.nicepage.io/QUILTS/FLOURALINE.html",
+    "https://quiltedicons.nicepage.io/QUILTS/STRAWBERRY-DREAM.html",
+    "https://quiltedicons.nicepage.io/QUILTS/CORNERSTONES.html"
+  ],
+  "styles": [
+    "https://capp.nicepage.com/9afaf170b86701c5f7507f813250e585a6b39559/nicepage.css",
+    "https://quiltedicons.nicepage.io/nicepage-site.css",
+    "https://quiltedicons.nicepage.io/Quilted-Icons.css",
+    "https://quiltedicons.nicepage.io/ABOUT-US.css",
+    "https://quiltedicons.nicepage.io/CONTACT-US.css",
+    "https://quiltedicons.nicepage.io/QUILTS/LIBERTY-CORE.css",
+    "https://quiltedicons.nicepage.io/QUILTS/BLUE-HEIRLOOM.css",
+    "https://quiltedicons.nicepage.io/QUILTS/HONEY-GOOSE.css",
+    "https://quiltedicons.nicepage.io/QUILTS/HAND-DYED-CIRCUS.css",
+    "https://quiltedicons.nicepage.io/QUILTS/THE-HUNGRY-PICNIC.css",
+    "https://quiltedicons.nicepage.io/QUILTS/SCANDI-WINTER.css",
+    "https://quiltedicons.nicepage.io/QUILTS/FLOURALINE.css",
+    "https://quiltedicons.nicepage.io/QUILTS/STRAWBERRY-DREAM.css",
+    "https://quiltedicons.nicepage.io/QUILTS/CORNERSTONES.css"
+  ],
+  "assets": [
+    {
+      "url": "https://assets.nicepagecdn.com/9c41efac/6358528/images/67edaa6d76ed2c99221e5d15f0c2b5cc22812b17fa372cac6dd48daf438105ba447abc29cfd86853b63fe729319d74cb8236ca8fb8156292c543e7_1280.jpg",
+      "file": "images/67edaa6d76ed2c99221e5d15f0c2b5cc22812b17fa372cac6dd48daf438105ba447abc29cfd86853b63fe729319d74cb8236ca8fb8156292c543e7_1280.jpg",
+      "bytes": 127659
+    },
+    {
+      "url": "https://assets.nicepagecdn.com/9c41efac/6358528/images/favicon.svg",
+      "file": "images/favicon.svg",
+      "bytes": 1159
+    },
+    {
+      "url": "https://assets.nicepagecdn.com/9c41efac/6358528/images/QUILTEDICONS-V11.svg",
+      "file": "images/QUILTEDICONS-V11.svg",
+      "bytes": 5194
+    },
+    {
+      "url": "https://assets.nicepagecdn.com/9c41efac/6358528/images/8162854-dcbe22f4.png",
+      "file": "images/8162854-dcbe22f4.png",
+      "bytes": 1036
+    },
+    {
+      "url": "https://assets.nicepagecdn.com/9c41efac/6358528/images/d6986d48c053c62425a1be485a9242762a3ad921d32d55584ec58be0f13a886d6fc37e805d0a5a7b33fc1ab6c17d764543e5789cd10869125855db_1280.jpg",
+      "file": "images/d6986d48c053c62425a1be485a9242762a3ad921d32d55584ec58be0f13a886d6fc37e805d0a5a7b33fc1ab6c17d764543e5789cd10869125855db_1280.jpg",
+      "bytes": 273017
+    },
+    {
+      "url": "https://assets.nicepagecdn.com/9c41efac/6358528/images/946897-daec2ea1.png",
+      "file": "images/946897-daec2ea1.png",
+      "bytes": 8438
+    },
+    {
+      "url": "https://assets.nicepagecdn.com/9c41efac/6358528/images/12-NAME-QUILTMAIN1.png",
+      "file": "images/12-NAME-QUILTMAIN1.png",
+      "bytes": 646212
+    },
+    {
+      "url": "https://assets.nicepagecdn.com/9c41efac/6358528/images/11-NAME-QUILTMAIN1.png",
+      "file": "images/11-NAME-QUILTMAIN1.png",
+      "bytes": 682750
+    },
+    {
+      "url": "https://assets.nicepagecdn.com/9c41efac/6358528/images/10-NAME-QUILTMAIN1.png",
+      "file": "images/10-NAME-QUILTMAIN1.png",
+      "bytes": 707979
+    },
+    {
+      "url": "https://assets.nicepagecdn.com/9c41efac/6358528/images/9-NAME-QUILTMAIN1.png",
+      "file": "images/9-NAME-QUILTMAIN1.png",
+      "bytes": 537487
+    },
+    {
+      "url": "https://assets.nicepagecdn.com/9c41efac/6358528/images/8-NAME-QUILTMAIN.png",
+      "file": "images/8-NAME-QUILTMAIN.png",
+      "bytes": 659984
+    },
+    {
+      "url": "https://assets.nicepagecdn.com/9c41efac/6358528/images/7-NAME-QUILTMAIN.png",
+      "file": "images/7-NAME-QUILTMAIN.png",
+      "bytes": 927851
+    },
+    {
+      "url": "https://assets.nicepagecdn.com/9c41efac/6358528/images/6-NAME-QUILTMAIN.png",
+      "file": "images/6-NAME-QUILTMAIN.png",
+      "bytes": 623747
+    },
+    {
+      "url": "https://assets.nicepagecdn.com/9c41efac/6358528/images/5-NAME-QUILTMAIN.png",
+      "file": "images/5-NAME-QUILTMAIN.png",
+      "bytes": 692292
+    },
+    {
+      "url": "https://assets.nicepagecdn.com/9c41efac/6358528/images/4-NAME-QUILTMAIN.png",
+      "file": "images/4-NAME-QUILTMAIN.png",
+      "bytes": 534499
+    },
+    {
+      "url": "https://assets.nicepagecdn.com/9c41efac/6358528/images/13969162.png",
+      "file": "images/13969162.png",
+      "bytes": 3667
+    },
+    {
+      "url": "https://assets.nicepagecdn.com/9c41efac/6358528/images/20231225_170834-rt.jpg",
+      "file": "images/20231225_170834-rt.jpg",
+      "bytes": 445699
+    },
+    {
+      "url": "https://assets.nicepagecdn.com/9c41efac/6358528/images/generated-1-reduced.jpg",
+      "file": "images/generated-1-reduced.jpg",
+      "bytes": 413283
+    },
+    {
+      "url": "https://assets.nicepagecdn.com/9c41efac/6358528/images/Combined-Pics-9-SMALL-e1672933056746.jpg",
+      "file": "images/Combined-Pics-9-SMALL-e1672933056746.jpg",
+      "bytes": 144878
+    },
+    {
+      "url": "https://assets.nicepagecdn.com/9c41efac/6358528/images/UB2120-25142.jpg",
+      "file": "images/UB2120-25142.jpg",
+      "bytes": 133755
+    },
+    {
+      "url": "https://assets.nicepagecdn.com/9c41efac/6358528/images/12-NAME-QUILTCORNER.png",
+      "file": "images/12-NAME-QUILTCORNER.png",
+      "bytes": 1057849
+    },
+    {
+      "url": "https://assets.nicepagecdn.com/9c41efac/6358528/images/12-NAME-QUILTFRONT.png",
+      "file": "images/12-NAME-QUILTFRONT.png",
+      "bytes": 937735
+    },
+    {
+      "url": "https://assets.nicepagecdn.com/9c41efac/6358528/images/6181148-77a75b94.png",
+      "file": "images/6181148-77a75b94.png",
+      "bytes": 6709
+    },
+    {
+      "url": "https://assets.nicepagecdn.com/9c41efac/6358528/images/11-NAME-QUILTCORNER.png",
+      "file": "images/11-NAME-QUILTCORNER.png",
+      "bytes": 1255713
+    },
+    {
+      "url": "https://assets.nicepagecdn.com/9c41efac/6358528/images/10-NAME-QUILTCORNER.png",
+      "file": "images/10-NAME-QUILTCORNER.png",
+      "bytes": 1456198
+    },
+    {
+      "url": "https://assets.nicepagecdn.com/9c41efac/6358528/images/10-NAME-QUILTFRONT.png",
+      "file": "images/10-NAME-QUILTFRONT.png",
+      "bytes": 1143168
+    },
+    {
+      "url": "https://assets.nicepagecdn.com/9c41efac/6358528/images/9-NAME-QUILTMAIN.png",
+      "file": "images/9-NAME-QUILTMAIN.png",
+      "bytes": 932362
+    },
+    {
+      "url": "https://assets.nicepagecdn.com/9c41efac/6358528/images/9-NAME-QUILTCORNER.png",
+      "file": "images/9-NAME-QUILTCORNER.png",
+      "bytes": 852816
+    },
+    {
+      "url": "https://assets.nicepagecdn.com/9c41efac/6358528/images/8-NAME-QUILTCORNER.png",
+      "file": "images/8-NAME-QUILTCORNER.png",
+      "bytes": 1126726
+    },
+    {
+      "url": "https://assets.nicepagecdn.com/9c41efac/6358528/images/7-NAME-QUILTCORNER.png",
+      "file": "images/7-NAME-QUILTCORNER.png",
+      "bytes": 1548264
+    },
+    {
+      "url": "https://assets.nicepagecdn.com/9c41efac/6358528/images/6-NAME-QUILTCORNER.png",
+      "file": "images/6-NAME-QUILTCORNER.png",
+      "bytes": 1008848
+    },
+    {
+      "url": "https://assets.nicepagecdn.com/9c41efac/6358528/images/5-NAME-QUILTCORNER.png",
+      "file": "images/5-NAME-QUILTCORNER.png",
+      "bytes": 1449229
+    },
+    {
+      "url": "https://assets.nicepagecdn.com/9c41efac/6358528/images/5-NAME-QUILTREVERSE.png",
+      "file": "images/5-NAME-QUILTREVERSE.png",
+      "bytes": 1167470
+    },
+    {
+      "url": "https://assets.nicepagecdn.com/9c41efac/6358528/images/4-NAME-QUILTCORNER.png",
+      "file": "images/4-NAME-QUILTCORNER.png",
+      "bytes": 1118743
+    }
+  ]
+}
