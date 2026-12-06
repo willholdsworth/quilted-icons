@@ -90,8 +90,8 @@ const inlineSvg = async (file) =>
 const mark = (await inlineSvg('mark.svg')).replace('<svg ', '<svg class="mark" aria-hidden="true" ');
 const wordmark = (await inlineSvg('wordmark.svg')).replace('<svg ', '<svg class="wordmark" role="img" aria-label="Quilted Icons" ');
 
-const blockPath = 'M0 0H100V100H0Z M11.17 11.17H88.83V88.83H11.17Z M0 0L100 100 M100 0L0 100 M50 11.17L88.83 50L50 88.83L11.17 50Z';
-const block = (id) => `<svg class="block" viewBox="-1 -1 102 102" aria-hidden="true"><defs><mask id="${id}" maskUnits="userSpaceOnUse" x="-2" y="-2" width="104" height="104"><path class="block-draw" d="${blockPath}" pathLength="1"/></mask></defs><path class="block-line" d="${blockPath}" mask="url(#${id})"/></svg>`;
+const cornerPath = 'M0 60V0H60 M11.17 60V11.17H60 M0 0L60 60 M60 21.17L50 11.17L11.17 50L21.17 60';
+const block = (id, turn = 0) => `<svg class="block block-${turn % 4}" viewBox="-2 -2 58 58" aria-hidden="true"><defs><mask id="${id}" maskUnits="userSpaceOnUse" x="-4" y="-4" width="68" height="68"><path class="block-draw" d="${cornerPath}" pathLength="1"/></mask></defs><path class="block-line" d="${cornerPath}" mask="url(#${id})"/></svg>`;
 const echoLines = ['M-6 58 C 22 28 52 73 106 33', 'M-6 70 C 25 40 55 85 106 45', 'M-6 82 C 28 52 58 97 106 57'];
 const echo = '<svg class="echo" viewBox="0 0 100 100" aria-hidden="true">' + echoLines.map((d) => `<path class="thread-line" d="${d}"/>`).join('') + '</svg>';
 
@@ -100,10 +100,10 @@ const img = (q, n, sizes, { cls = '', eager = false, alt } = {}) =>
 
 const quiltUrl = (q) => url(`/quilts/${q.slug}/`);
 
-const card = (q) => {
+const card = (q, i = 0) => {
   const last = q.pics[q.pics.length - 1];
   return `<a class="card" href="${quiltUrl(q)}">
-  <div class="card-frame">${block(`sew-card-${q.slug}`)}
+  <div class="card-frame">${block(`sew-card-${q.slug}`, i + 1)}
     ${q.pics[0] ? img(q, q.pics[0], '(min-width: 900px) 45vw, 92vw', { cls: 'card-main' }) : ''}
     ${q.pics.length > 1 ? img(q, last, '(min-width: 900px) 45vw, 92vw', { cls: 'card-alt', alt: '' }) : ''}
   </div>
@@ -128,6 +128,7 @@ const layout = ({ title, description, route, image, body, current = '', cls = ''
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
+<script>document.documentElement.classList.add('js')</script>
 <meta name="description" content="${esc(description)}">
 <link rel="canonical" href="${full(route)}">
 <meta property="og:type" content="website">
@@ -146,7 +147,8 @@ ${image ? `<meta property="og:image" content="${full(image)}">\n<meta name="twit
 <a class="skip" href="#main">Skip to content</a>
 <header class="masthead">
   <a class="brand" href="${url('/')}" aria-label="${esc(config.name)} home">${mark}${wordmark}</a>
-  <nav class="nav" aria-label="Main">
+  <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><span></span><span></span></button>
+  <nav class="menu" id="menu" aria-label="Main">
     ${nav.map(([href, label, key]) => `<a href="${url(href)}"${key === current ? ' aria-current="page"' : ''}>${label}</a>`).join('\n    ')}
   </nav>
 </header>
@@ -216,7 +218,7 @@ for (const q of all) {
   ].filter(([, v]) => v);
   const body = `<article class="piece">
   <div class="gallery">
-    <div class="gallery-stage">${block('sew-stage')}
+    <div class="gallery-stage">${block('sew-stage', all.indexOf(q))}
       ${q.pics[0] ? img(q, q.pics[0], '(min-width: 900px) 52vw, 94vw', { eager: true, cls: 'gallery-main' }) : ''}
     </div>
     ${q.pics.length > 1 ? `<div class="gallery-thumbs">

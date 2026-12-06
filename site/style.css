@@ -134,11 +134,23 @@ p {
   stroke-width: 3;
   stroke-dasharray: 1;
   stroke-dashoffset: 1;
-  animation: sew 16s cubic-bezier(0.4, 0, 0.3, 1) 0.3s forwards;
+  animation: sew 12s cubic-bezier(0.4, 0, 0.3, 1) 0.3s forwards;
 }
 
 .sew-wait .block-draw {
   animation-play-state: paused;
+}
+
+.block-1 {
+  transform: rotate(90deg);
+}
+
+.block-2 {
+  transform: rotate(180deg);
+}
+
+.block-3 {
+  transform: rotate(270deg);
 }
 
 .echo {
@@ -189,10 +201,12 @@ p {
   align-items: center;
   justify-content: space-between;
   gap: 24px;
-  padding: 22px var(--pad);
+  padding: 18px var(--pad);
 }
 
 .brand {
+  position: relative;
+  z-index: 30;
   display: flex;
   align-items: center;
   gap: 16px;
@@ -211,30 +225,100 @@ p {
   flex: none;
 }
 
-.nav {
-  display: flex;
-  gap: clamp(18px, 3vw, 44px);
+.menu-toggle {
+  position: relative;
+  z-index: 30;
+  display: none;
+  width: 44px;
+  height: 44px;
+  margin-right: -8px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
 }
 
-.nav a {
-  padding: 6px 0;
-  border-bottom: 1px solid transparent;
+.js .menu-toggle {
+  display: block;
+}
+
+.menu-toggle span {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  height: 1px;
+  background: var(--ink);
+  transition: transform 0.4s, top 0.4s;
+}
+
+.menu-toggle span:first-child {
+  top: 17px;
+}
+
+.menu-toggle span:last-child {
+  top: 26px;
+}
+
+.menu-toggle[aria-expanded="true"] span:first-child {
+  top: 21px;
+  transform: rotate(45deg);
+}
+
+.menu-toggle[aria-expanded="true"] span:last-child {
+  top: 21px;
+  transform: rotate(-45deg);
+}
+
+.menu {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 32px;
+}
+
+.menu a {
   color: var(--soft);
-  font-size: 0.72rem;
-  font-weight: 500;
-  letter-spacing: 0.22em;
+  font-family: var(--display);
+  letter-spacing: 0.1em;
+  line-height: 1.15;
   text-transform: uppercase;
   text-decoration: none;
   transition: color 0.3s;
 }
 
-.nav a:hover {
+.menu a:hover,
+.menu a[aria-current] {
   color: var(--ink);
 }
 
-.nav a[aria-current] {
-  border-bottom-color: var(--ink);
-  color: var(--ink);
+.menu a[aria-current] {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+.js .menu {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  flex-direction: column;
+  flex-wrap: nowrap;
+  justify-content: center;
+  gap: clamp(14px, 3vh, 30px);
+  padding: 96px var(--pad) var(--pad);
+  background: var(--cream);
+  font-size: clamp(2rem, 6vw, 4.2rem);
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.4s, visibility 0.4s;
+}
+
+.js .menu.is-open {
+  visibility: visible;
+  opacity: 1;
+}
+
+.menu-open {
+  overflow: hidden;
 }
 
 .hero {
@@ -276,9 +360,9 @@ p {
 }
 
 .hero-piece .block {
-  inset: -22% auto auto -12%;
-  width: 144%;
-  height: 144%;
+  inset: -12% auto auto -16%;
+  width: 150%;
+  height: 150%;
 }
 
 .hero-piece img {
@@ -316,9 +400,9 @@ p {
 }
 
 .card-frame .block {
-  inset: 3%;
-  width: 94%;
-  height: 94%;
+  inset: 2%;
+  width: 96%;
+  height: 96%;
 }
 
 .card-frame img {
@@ -844,20 +928,13 @@ p {
 }
 
 @media (max-width: 899px) {
-  .masthead {
-    flex-direction: column;
-    gap: 16px;
-    padding-top: 24px;
-    padding-bottom: 12px;
+  .wordmark {
+    width: 140px;
   }
 
-  .nav {
-    gap: 20px;
-  }
-
-  .nav a {
-    font-size: 0.66rem;
-    letter-spacing: 0.16em;
+  .mark {
+    width: 34px;
+    height: 34px;
   }
 
   .hero,
@@ -883,7 +960,7 @@ p {
   }
 
   .hero-piece .block {
-    inset: -4% auto auto -22%;
+    inset: -6% auto auto -8%;
   }
 
   .gallery {
