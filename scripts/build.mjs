@@ -90,23 +90,8 @@ const inlineSvg = async (file) =>
 const mark = (await inlineSvg('mark.svg')).replace('<svg ', '<svg class="mark" aria-hidden="true" ');
 const wordmark = (await inlineSvg('wordmark.svg')).replace('<svg ', '<svg class="wordmark" role="img" aria-label="Quilted Icons" ');
 
-const stitch = '<svg class="stitch" aria-hidden="true"><rect width="100%" height="100%"/></svg>';
-const heroLines = [
-  'M-60 610 C 220 500 430 700 720 590 S 1110 370 1500 470',
-  'M-60 668 C 230 560 450 756 744 646 S 1124 430 1500 528',
-  'M-60 726 C 240 620 470 812 768 702 S 1138 490 1500 586',
-  'M1500 96 C 1240 20 880 80 800 330 S 980 790 1290 760 S 1500 610 1530 570',
-  'M1500 176 C 1270 106 960 156 890 344 S 1030 704 1280 684 S 1480 566 1510 526',
-  'M60 96 C 210 60 330 138 480 102'
-];
-const threads = `<svg class="threads" viewBox="0 0 1440 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-  <defs><mask id="sew" maskUnits="userSpaceOnUse" x="-80" y="-40" width="1640" height="900">
-    ${heroLines.map((d, i) => `<path class="thread-draw" d="${d}" pathLength="1" style="animation-delay:${(0.6 + i * 1.1).toFixed(1)}s"/>`).join('\n    ')}
-  </mask></defs>
-  <g mask="url(#sew)">
-    ${heroLines.map((d) => `<path class="thread-line" d="${d}"/>`).join('\n    ')}
-  </g>
-</svg>`;
+const blockPath = 'M0 0H100V100H0Z M11.17 11.17H88.83V88.83H11.17Z M0 0L100 100 M100 0L0 100 M50 11.17L88.83 50L50 88.83L11.17 50Z';
+const block = (id) => `<svg class="block" viewBox="-1 -1 102 102" aria-hidden="true"><defs><mask id="${id}" maskUnits="userSpaceOnUse" x="-2" y="-2" width="104" height="104"><path class="block-draw" d="${blockPath}" pathLength="1"/></mask></defs><path class="block-line" d="${blockPath}" mask="url(#${id})"/></svg>`;
 const echoLines = ['M-6 58 C 22 28 52 73 106 33', 'M-6 70 C 25 40 55 85 106 45', 'M-6 82 C 28 52 58 97 106 57'];
 const echo = '<svg class="echo" viewBox="0 0 100 100" aria-hidden="true">' + echoLines.map((d) => `<path class="thread-line" d="${d}"/>`).join('') + '</svg>';
 
@@ -118,7 +103,7 @@ const quiltUrl = (q) => url(`/quilts/${q.slug}/`);
 const card = (q) => {
   const last = q.pics[q.pics.length - 1];
   return `<a class="card" href="${quiltUrl(q)}">
-  <div class="card-frame">${stitch}
+  <div class="card-frame">${block(`sew-card-${q.slug}`)}
     ${q.pics[0] ? img(q, q.pics[0], '(min-width: 900px) 45vw, 92vw', { cls: 'card-main' }) : ''}
     ${q.pics.length > 1 ? img(q, last, '(min-width: 900px) 45vw, 92vw', { cls: 'card-alt', alt: '' }) : ''}
   </div>
@@ -190,12 +175,12 @@ const write = async (route, html) => {
 const hero = available[0] || homes[0];
 const count = available.length;
 const homeBody = `<section class="hero">
-  ${threads}
   <div class="hero-copy">
     <h1>Milestones made memorable</h1>
     <p>${esc(config.strapline)}.</p>
   </div>
   ${hero && hero.pics[0] ? `<a class="hero-piece" href="${quiltUrl(hero)}" aria-label="${esc(hero.name)}">
+    ${block('sew-hero')}
     ${img(hero, hero.pics[0], '(min-width: 900px) 48vw, 90vw', { eager: true })}
   </a>` : ''}
 </section>
@@ -231,7 +216,7 @@ for (const q of all) {
   ].filter(([, v]) => v);
   const body = `<article class="piece">
   <div class="gallery">
-    <div class="gallery-stage">${stitch}
+    <div class="gallery-stage">${block('sew-stage')}
       ${q.pics[0] ? img(q, q.pics[0], '(min-width: 900px) 52vw, 94vw', { eager: true, cls: 'gallery-main' }) : ''}
     </div>
     ${q.pics.length > 1 ? `<div class="gallery-thumbs">
@@ -262,12 +247,11 @@ ${specs.map(([k, v]) => `      <div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join
   }));
 }
 
-const tones = ['cream', 'paper', 'sand', 'paper', 'cream', 'sand', 'paper', 'cream'];
 const tiles = homes.map((q, i) => {
   const group = Math.floor(i / 5);
   const big = i % 5 === 0 && homes.length - group * 5 >= 5;
   const n = big ? q.pics[q.pics.length - 1] : q.pics[0];
-  return `<a class="tile tile-${tones[i % tones.length]}${big ? ' tile-big' : ''}${big && group % 2 === 1 ? ' tile-right' : ''}" href="${quiltUrl(q)}">
+  return `<a class="tile${big ? ' tile-big' : ''}${big && group % 2 === 1 ? ' tile-right' : ''}" href="${quiltUrl(q)}">
     <span class="tile-frame">${n ? img(q, n, big ? '(min-width: 900px) 50vw, 100vw' : '(min-width: 900px) 25vw, 50vw', { cls: big ? 'tile-swatch' : '' }) : ''}</span>
     <span class="tile-name">${esc(q.name)}</span>${q.soldAt ? `
     <span class="tile-date">${monthYear(q.soldAt)}</span>` : ''}

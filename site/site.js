@@ -31,3 +31,19 @@ if (thanks) {
   const name = names[new URLSearchParams(location.search).get('quilt')];
   if (name) thanks.querySelector('[data-thanks-name]').textContent = name;
 }
+
+const blocks = [...document.querySelectorAll('.block')];
+
+if ('IntersectionObserver' in window) {
+  const seen = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.remove('sew-wait');
+      seen.unobserve(entry.target);
+    });
+  }, { threshold: 0.25 });
+  blocks.forEach((el) => {
+    el.classList.add('sew-wait');
+    seen.observe(el);
+  });
+}
