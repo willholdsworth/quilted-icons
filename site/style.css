@@ -327,6 +327,7 @@ p {
   position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr);
+  grid-template-rows: minmax(0, 1fr) auto auto minmax(0, 1fr);
   min-height: clamp(440px, min(52vw, 84vh), 800px);
   overflow: hidden;
 }
@@ -339,29 +340,37 @@ p {
 }
 
 .hero-thread .block {
-  inset: 3% 4% auto auto;
+  inset: 3% auto auto 6%;
   width: clamp(280px, 34vw, 520px);
   height: clamp(280px, 34vw, 520px);
 }
 
-.hero-copy {
+.hero-piece {
   position: relative;
   z-index: 1;
   grid-column: 2;
-  grid-row: 1;
-  align-self: center;
-  padding: clamp(16px, 2vw, 32px) var(--pad) clamp(20px, 3vw, 44px) clamp(16px, 2vw, 32px);
-  text-align: right;
+  grid-row: 2;
+  width: var(--piece);
+  aspect-ratio: 1;
+  margin: 16px 0 clamp(4px, 1vw, 16px) calc(clamp(28px, 4vw, 64px) - var(--piece) * 0.07);
+}
+
+.hero-text {
+  position: relative;
+  z-index: 1;
+  grid-column: 2;
+  grid-row: 3;
+  padding: 0 var(--pad) clamp(20px, 3vw, 44px) clamp(28px, 4vw, 64px);
 }
 
 .hero h1 {
-  font-size: clamp(2.1rem, 4.3vw, 4.4rem);
+  font-size: clamp(2.1rem, 4.1vw, 4.2rem);
   letter-spacing: 0.07em;
   line-height: 1.06;
 }
 
-.hero-copy p {
-  margin-top: 24px;
+.hero-text p {
+  margin-top: 22px;
   color: var(--soft);
   font-size: clamp(1.05rem, 1.5vw, 1.35rem);
   font-weight: 300;
@@ -372,7 +381,7 @@ p {
   position: relative;
   z-index: 1;
   grid-column: 1;
-  grid-row: 1;
+  grid-row: 1 / -1;
   overflow: hidden;
   background: var(--sand);
 }
@@ -423,13 +432,6 @@ p {
 .banner-dots button[aria-pressed="true"]::before {
   height: 2px;
   opacity: 1;
-}
-
-.hero-piece {
-  position: relative;
-  width: var(--piece);
-  aspect-ratio: 1;
-  margin: 0 calc(var(--piece) * -0.07) clamp(4px, 1vw, 16px) auto;
 }
 
 .banner-piece {
@@ -1173,34 +1175,52 @@ p {
   }
 
   .hero {
-    --piece: 66vw;
+    --piece: 64vw;
     display: flex;
     flex-direction: column;
     min-height: 0;
   }
 
-  .banner {
-    order: -1;
-    height: 70vw;
+  .hero-text {
+    order: 1;
+    padding: 20px var(--pad) 30px;
+    text-align: center;
   }
 
-  .hero-copy {
-    padding: 20px var(--pad) 0;
-    text-align: left;
+  .hero h1 {
+    font-size: 7.5vw;
+    line-height: 1.12;
+  }
+
+  .hero-text p {
+    margin-top: 14px;
+  }
+
+  .banner {
+    order: 2;
+    height: 78vw;
+  }
+
+  .banner-dots {
+    top: 6px;
+    bottom: auto;
   }
 
   .hero-piece {
-    margin: 0 0 4px calc(var(--piece) * -0.07);
+    order: 3;
+    align-self: center;
+    margin: calc(var(--piece) * -0.4) 0 0;
   }
 
   .hero-thread {
-    inset: 70vw 0 0 0;
+    inset: auto 0 0 0;
+    height: calc(var(--piece) * 0.75);
   }
 
   .hero-thread .block {
-    inset: 2% auto auto 4%;
-    width: 84vw;
-    height: 84vw;
+    inset: -40% auto auto 14%;
+    width: 72vw;
+    height: 72vw;
   }
 
   .shipping {
